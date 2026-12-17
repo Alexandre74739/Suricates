@@ -3,10 +3,16 @@ defineProps<{ titre: string; texte: string; erreur?: string | null }>();
 </script>
 
 <template>
-  <main class="px-4 py-16 sm:py-24">
-    <div class="mx-auto max-w-md rounded-2xl bg-white p-6 shadow-lg shadow-galerie/5 sm:p-10">
-      <h1 class="font-titre text-4xl text-acacia sm:text-5xl">{{ titre }}</h1>
-      <p class="mt-3 text-galerie/80">{{ texte }}</p>
+  <main class="relative overflow-x-clip px-6 py-16 sm:py-24">
+    <UiBrushCard class="mx-auto max-w-md px-7 py-10 sm:px-10 sm:py-12">
+      <h1
+        class="font-titre text-4xl leading-tight text-balance text-acacia sm:text-5xl"
+      >
+        {{ titre }}
+      </h1>
+      <p class="mt-3 leading-relaxed text-pretty text-galerie/75">
+        {{ texte }}
+      </p>
 
       <p
         v-if="erreur"
@@ -23,6 +29,6 @@ defineProps<{ titre: string; texte: string; erreur?: string | null }>();
       <p class="mt-8 text-center text-sm text-galerie/80">
         <slot name="pied" />
       </p>
-    </div>
+    </UiBrushCard>
   </main>
 </template>
