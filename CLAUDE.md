@@ -76,8 +76,8 @@ pages/
 ├── billetterie/
 │   ├── index.vue                 Tarifs, calendrier, quantités (paiement : client)
 │   └── confirmation.vue          Confirmation de commande     client
-├── infos-pratiques.vue                                        tous
-├── connexion.vue, inscription.vue                             visiteur non connecté
+├── infos-pratiques/index.vue                                  tous
+├── connexion/index.vue, inscription/index.vue                 visiteur non connecté
 ├── legal/ (mentions-legales, cgv, confidentialite)            tous
 ├── compte/index.vue, billets.vue                              client
 ├── employe/
