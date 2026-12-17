@@ -1175,7 +1175,8 @@
       "tropDeTentatives": "Trop de tentatives. Patientez une minute avant de réessayer.",
       "generique": "Un souci technique nous empêche de vous connecter. Réessayez dans un instant.",
       "ageMinimum": "Désolé, il faut avoir au moins {age} ans pour créer un compte. Un adulte peut réserver les billets pour toute la famille.",
-      "dateNaissance": "Indiquez une date de naissance valide."
+      "dateNaissance": "Indiquez une date de naissance valide.",
+      "motDePasseIncorrect": "Mot de passe incorrect."
     }
   },
   "compte": {

@@ -1175,7 +1175,8 @@
       "tropDeTentatives": "Too many attempts. Please wait a minute and try again.",
       "generique": "A technical issue is preventing us from logging you in. Please try again shortly.",
       "ageMinimum": "Sorry, you must be at least {age} to create an account. An adult can book tickets for the whole family.",
-      "dateNaissance": "Please enter a valid date of birth."
+      "dateNaissance": "Please enter a valid date of birth.",
+      "motDePasseIncorrect": "Incorrect password."
     }
   },
   "compte": {

@@ -13,6 +13,8 @@ export function useErreurAuth() {
       case "USER_ALREADY_EXISTS":
       case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
         return t("auth.erreurs.existe");
+      case "INVALID_PASSWORD":
+        return t("auth.erreurs.motDePasseIncorrect");
       case "PASSWORD_TOO_SHORT":
         return t("auth.erreurs.motDePasseCourt");
       case "INVALID_EMAIL":
