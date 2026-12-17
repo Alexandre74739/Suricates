@@ -14,6 +14,7 @@ import { PLAN_PDF } from "#shared/parc";
 
 const { liens } = useNavigation();
 const localePath = useLocalePath();
+const { espace } = useUtilisateur();
 
 // Comptes pas créés : les liens mènent à la page 404.
 const reseaux = [
@@ -24,7 +25,7 @@ const reseaux = [
 
 const liensVisite = computed(() => [
   { cle: "footer.horaires", to: localePath("/infos-pratiques") },
-  { cle: "header.compte", to: localePath("/compte") },
+  { cle: "header.compte", to: localePath(espace.value) },
   { cle: "footer.cgv", to: localePath("/cgv") },
 ]);
 
