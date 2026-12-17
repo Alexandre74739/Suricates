@@ -9,15 +9,8 @@ useHead({
 const { liens } = useNavigation();
 const menuOuvert = ref(false);
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 const localePath = useLocalePath();
-const { utilisateur, espace } = useUtilisateur();
-// Connecté : le nom complet complète le libellé, pour les lecteurs d'écran et l'infobulle.
-const libelleCompte = computed(() =>
-  utilisateur.value
-    ? `${t("header.compte")} (${[utilisateur.value.prenom, utilisateur.value.nom].filter(Boolean).join(" ")})`
-    : t("header.compte"),
-);
 const switchLocalePath = useSwitchLocalePath();
 // Le bouton propose toujours l'autre langue.
 const autreLangue = computed(() => (locale.value === "fr" ? "en" : "fr"));
@@ -51,9 +44,7 @@ const surHero = computed(() => route.meta.surHero === true);
       <div class="flex shrink-0 flex-col items-end lg:flex-1">
         <div class="flex items-center sm:gap-2">
           <!-- Mobile : profil et menu seulement ; installation et langue passent dans le menu latéral. -->
-          <UiIconButton :to="localePath(espace)" :label="libelleCompte">
-            <LayoutAvatarCompte />
-          </UiIconButton>
+          <LayoutMenuProfil />
 
           <UiIconButton
             :label="`${autreLangue.toUpperCase()} – ${$t('header.changerLangue')}`"
