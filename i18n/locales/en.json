@@ -1177,5 +1177,13 @@
       "ageMinimum": "Sorry, you must be at least {age} to create an account. An adult can book tickets for the whole family.",
       "dateNaissance": "Please enter a valid date of birth."
     }
+  },
+  "compte": {
+    "nav": {
+      "sections": "My account sections",
+      "billets": "My tickets",
+      "infos": "My details",
+      "parametres": "Settings"
+    }
   }
 }

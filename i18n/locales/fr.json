@@ -1177,5 +1177,13 @@
       "ageMinimum": "Désolé, il faut avoir au moins {age} ans pour créer un compte. Un adulte peut réserver les billets pour toute la famille.",
       "dateNaissance": "Indiquez une date de naissance valide."
     }
+  },
+  "compte": {
+    "nav": {
+      "sections": "Sections de mon compte",
+      "billets": "Mes billets",
+      "infos": "Mes informations",
+      "parametres": "Paramètres"
+    }
   }
 }
