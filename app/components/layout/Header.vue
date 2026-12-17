@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Globe, Menu, Ticket, User } from "lucide-vue-next";
+import { Globe, Menu, Ticket } from "lucide-vue-next";
 import logo from "~/assets/images/logos/logo-principal.svg";
 
 useHead({
@@ -9,8 +9,15 @@ useHead({
 const { liens } = useNavigation();
 const menuOuvert = ref(false);
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 const localePath = useLocalePath();
+const { utilisateur, espace } = useUtilisateur();
+// Connecté : le nom complet complète le libellé, pour les lecteurs d'écran et l'infobulle.
+const libelleCompte = computed(() =>
+  utilisateur.value
+    ? `${t("header.compte")} (${[utilisateur.value.prenom, utilisateur.value.nom].filter(Boolean).join(" ")})`
+    : t("header.compte"),
+);
 const switchLocalePath = useSwitchLocalePath();
 // Le bouton propose toujours l'autre langue.
 const autreLangue = computed(() => (locale.value === "fr" ? "en" : "fr"));
@@ -43,24 +50,22 @@ const surHero = computed(() => route.meta.surHero === true);
 
       <div class="flex shrink-0 flex-col items-end lg:flex-1">
         <div class="flex items-center sm:gap-2">
-          <UiIconButton
-            :to="localePath('/compte')"
-            :label="$t('header.compte')"
-            class="max-sm:hidden"
-          >
-            <User class="size-5" aria-hidden="true" />
+          <!-- Mobile : profil et menu seulement ; installation et langue passent dans le menu latéral. -->
+          <UiIconButton :to="localePath(espace)" :label="libelleCompte">
+            <LayoutAvatarCompte />
           </UiIconButton>
 
           <UiIconButton
             :label="`${autreLangue.toUpperCase()} – ${$t('header.changerLangue')}`"
             :lang="autreLangue"
             :to="switchLocalePath(autreLangue)"
+            class="max-sm:hidden"
           >
-            <Globe class="size-5 max-sm:hidden" aria-hidden="true" />
+            <Globe class="size-5" aria-hidden="true" />
             {{ autreLangue.toUpperCase() }}
           </UiIconButton>
 
-          <LayoutBoutonInstaller />
+          <LayoutBoutonInstaller class="max-sm:hidden" />
 
           <UiButton :to="localePath('/billetterie')" class="ml-2 max-md:hidden">
             <Ticket aria-hidden="true" />
