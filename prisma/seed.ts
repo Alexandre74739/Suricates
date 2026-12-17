@@ -43,6 +43,29 @@ const EQUIPE: { prenom: string; nom: string; role: Role; pole?: Pole }[] = [
   { prenom: "Julie", nom: "Martin", role: "CLIENT" },
 ];
 
+// Comptes de démo dans Neon Auth (email + mot de passe SEED_MOT_DE_PASSE), pour pouvoir se connecter
+// avec chaque rôle. Renvoie l'identifiant Neon Auth, qui devient authId. Relancer le seed retrouve
+// le compte existant par une connexion.
+async function compteNeonAuth(email: string, nomComplet: string): Promise<string | null> {
+  const base = process.env.NEON_AUTH_BASE_URL;
+  const password = process.env.SEED_MOT_DE_PASSE;
+  if (!base || !password) return null;
+
+  // Neon Auth n'accepte que les origines de confiance (localhost l'est en développement).
+  const headers = { "content-type": "application/json", origin: process.env.SEED_ORIGINE ?? "http://localhost:3000" };
+  const appel = (chemin: string, corps: object) =>
+    fetch(`${base}/${chemin}`, { method: "POST", headers, body: JSON.stringify(corps) });
+
+  let reponse = await appel("sign-up/email", { email, password, name: nomComplet });
+  if (!reponse.ok) reponse = await appel("sign-in/email", { email, password });
+  if (!reponse.ok) {
+    console.warn(`Compte Neon Auth non créé pour ${email} : ${reponse.status} ${await reponse.text()}`);
+    return null;
+  }
+  const { user } = (await reponse.json()) as { user: { id: string } };
+  return user.id;
+}
+
 function dureeMinutes(slug: string, type: "FIXE" | "PONCTUELLE", heure?: string) {
   if (type === "PONCTUELLE") return 45;
   if (!heure) return null;
@@ -64,15 +87,19 @@ async function main() {
     create: { id: 1, jaugeJournaliere: JAUGE_JOURNALIERE },
   });
 
+  if (!process.env.NEON_AUTH_BASE_URL || !process.env.SEED_MOT_DE_PASSE) {
+    console.warn("NEON_AUTH_BASE_URL ou SEED_MOT_DE_PASSE absent : comptes de démo créés sans connexion possible.");
+  }
   const equipe = new Map<string, number>();
   for (const membre of EQUIPE) {
     const identifiant = [membre.role, membre.pole].filter(Boolean).join("-").toLowerCase();
     const email = `${membre.prenom.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()}@domaine-des-suricates.test`;
+    const authId = await compteNeonAuth(email, `${membre.prenom} ${membre.nom}`);
     const utilisateur = await prisma.utilisateur.upsert({
       where: { email },
-      update: { role: membre.role, pole: membre.pole ?? null },
+      update: { role: membre.role, pole: membre.pole ?? null, ...(authId && { authId }) },
       create: {
-        authId: `seed-${identifiant}`,
+        authId: authId ?? `seed-${identifiant}`,
         email,
         prenom: membre.prenom,
         nom: membre.nom,
