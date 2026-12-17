@@ -93,6 +93,14 @@ export default defineNuxtConfig({
       'compte-billets': { en: '/account/tickets' }
     }
   },
+  // NEON_AUTH_BASE_URL est écrite dans .env par `neon deploy` ; NUXT_NEON_AUTH_BASE_URL la remplace si besoin.
+  // Le secret vient de NUXT_NEON_AUTH_COOKIE_SECRET (voir .env.example).
+  runtimeConfig: {
+    neonAuth: {
+      baseUrl: process.env.NEON_AUTH_BASE_URL ?? '',
+      cookieSecret: ''
+    }
+  },
   css: ['~/assets/css/main.css'],
   app: {
     // Favicon en SVG plutôt qu'en .ico pour rester net à toutes les tailles.
