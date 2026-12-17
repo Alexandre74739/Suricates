@@ -14,6 +14,8 @@ const clePage = (route: RouteLocationNormalizedLoaded) =>
 <template>
   <!-- reduced-motion="user" : pas de déplacement si la personne a demandé à réduire les animations. -->
   <MotionConfig reduced-motion="user">
+    <!-- Injecte <link rel="manifest"> : indispensable pour que l'app soit installable. -->
+    <NuxtPwaManifest />
     <NuxtRouteAnnouncer />
     <LayoutHeader />
     <NuxtPage :page-key="clePage" />

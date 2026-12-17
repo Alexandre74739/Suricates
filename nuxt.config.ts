@@ -4,7 +4,57 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxt/fonts', '@nuxtjs/i18n', '@nuxt/image'],
+  modules: ['@nuxt/fonts', '@nuxtjs/i18n', '@nuxt/image', '@vite-pwa/nuxt'],
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      id: '/',
+      name: 'Le Domaine des Suricates',
+      short_name: 'Suricates',
+      description: 'Parc animalier en Chartreuse : billetterie, programme des animations et plan du parc.',
+      lang: 'fr',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
+      orientation: 'any',
+      background_color: '#F2EBD9',
+      theme_color: '#4F6B3E',
+      categories: ['entertainment', 'travel', 'education'],
+      icons: [
+        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+      ],
+      shortcuts: [
+        { name: 'Billetterie', url: '/billetterie', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+        { name: 'Animations', url: '/animations', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] }
+      ]
+    },
+    generateSW: {
+      // Site rendu côté serveur (comptes, billets, jauge) : aucune page HTML mise en cache,
+      navigateFallback: null,
+      globPatterns: ['**/*.{js,css,woff2,svg,png,ico,webp}'],
+      globIgnores: ['images/**'],
+      cleanupOutdatedCaches: true,
+      runtimeCaching: [
+        {
+          urlPattern: ({ url, sameOrigin }) =>
+            sameOrigin && (url.pathname.startsWith('/images/') || url.pathname.startsWith('/_ipx/')),
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'images',
+            expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 30 }
+          }
+        }
+      ]
+    },
+    devOptions: {
+      enabled: false,
+      type: 'module'
+    }
+  },
   // Français sans préfixe (/parc), anglais sous /en avec des chemins traduits (/en/park).
   // Fichiers de traduction dans i18n/locales/.
   i18n: {
@@ -46,7 +96,22 @@ export default defineNuxtConfig({
     // Favicon en SVG plutôt qu'en .ico pour rester net à toutes les tailles.
     // Contrairement à /favicon.ico, les navigateurs ne le cherchent pas seuls : il faut le déclarer ici.
     head: {
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        // iOS / iPadOS / macOS Safari ignorent les icônes du manifeste pour l'écran d'accueil.
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
+      ],
+      meta: [
+        { name: 'theme-color', content: '#4F6B3E' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Suricates' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+        { name: 'application-name', content: 'Suricates' },
+        // Tuile Windows (épinglage dans le menu Démarrer).
+        { name: 'msapplication-TileColor', content: '#4F6B3E' },
+        { name: 'msapplication-TileImage', content: '/icons/icon-192.png' }
+      ]
     }
   },
   vite: {
