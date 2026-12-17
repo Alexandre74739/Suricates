@@ -28,3 +28,4 @@ server/generated
 
 .vercel
 .env*.local
+.neon
