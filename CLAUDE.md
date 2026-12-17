@@ -18,7 +18,6 @@ Application web de gestion d'un zoo fictif, **Le Domaine des Suricates** (parc a
 | ORM | Prisma |
 | Authentification | Neon Auth (email/mot de passe uniquement, comptes réservés aux 18 ans et plus) |
 | Paiement | Stripe en **mode test uniquement** |
-| Mails transactionnels | Brevo |
 
 ---
 
@@ -28,7 +27,7 @@ Application web de gestion d'un zoo fictif, **Le Domaine des Suricates** (parc a
 - **Deux tarifs** : plein tarif (20 €, à partir de 13 ans) et réduit (12 €, de 3 à 12 ans et personnes en situation de handicap). Les prix sont **modifiables par l'admin**, seulement ces deux-là. En attendant le branchement de la table `Tarif`, ils sont codés en dur dans `shared/parc.ts`.
 - **Moins de 3 ans : gratuit**, mais ils sont déclarés dans la commande et **comptent dans la jauge**. Ce n'est pas un troisième tarif.
 - **Jauge journalière** fixée par l'admin. Les ventes en ligne et au guichet comptent dans la même jauge.
-- **Aucun remboursement** (billet de loisir daté, exclu du droit de rétractation — art. L221-28 du Code de la consommation). À afficher dans les CGV et le mail.
+- **Aucun remboursement** (billet de loisir daté, exclu du droit de rétractation — art. L221-28 du Code de la consommation). À afficher dans les CGV et sur le billet.
 - **Billet unique par commande** (ex. « 2 plein tarif + 1 réduit »), pas de billet nominatif, pas de nombre maximum.
 - **Horaires** : 10 h – 17 h d'octobre à mars, 9 h 30 – 18 h 30 d'avril à juin et en septembre, 9 h 30 – 19 h 30 en juillet-août. Dernière entrée 1 h avant la fermeture.
 - **Fermetures** : fermeture annuelle du 5 janvier au 6 février (repos des animaux), et les 1er janvier, 1er mai et 25 décembre. Les autres jours fériés sont ouverts.
@@ -38,7 +37,7 @@ Application web de gestion d'un zoo fictif, **Le Domaine des Suricates** (parc a
 
 ### Parcours d'achat
 
-1. **En ligne** — compte obligatoire. Le client choisit date + quantités → Stripe Checkout → le webhook Stripe confirme → la commande passe en `PAYEE` → le billet + la facture partent par mail via Brevo.
+1. **En ligne** — compte obligatoire. Le client choisit date + quantités → Stripe Checkout → le webhook Stripe confirme → la commande passe en `PAYEE` → le billet et la facture sont téléchargeables en PDF depuis la confirmation et Mes billets. Aucun envoi d'email.
 2. **Au guichet** (caisse vente) — **sans compte**, aucune saisie de données client. L'agent choisit les quantités pour le jour même, encaisse (le moyen de paiement n'est pas enregistré), remet un bracelet. L'entrée est validée automatiquement.
 
 ### Entrée au parc (pas de QR code)
@@ -121,12 +120,12 @@ Modèles et champs **en français** (cohérence avec le MCD). Code technique (fo
 
 ---
 
-## Paiement et mails
+## Paiement
 
 - **Stripe Checkout** en mode test. Carte de démo : `4242 4242 4242 4242`, date future, CVC quelconque.
 - La commande ne passe en `PAYEE` que via le **webhook** `checkout.session.completed`, avec vérification de signature. Jamais depuis la page de retour.
-- Le webhook doit être **idempotent** (un même événement reçu deux fois ne crée pas deux mails).
-- Après paiement, mail Brevo avec le billet en PDF et toutes les mentions légales : société fictive (SAS Le Domaine des Suricates, Chartreuse, SIRET et TVA fictifs signalés comme tels), numéro de commande, détail des tarifs, total TTC, absence de droit de rétractation, lien vers les CGV. TVA : à définir plus tard.
+- Le webhook doit être **idempotent** (un même événement reçu deux fois ne traite pas deux fois la commande).
+- Le billet PDF porte toutes les mentions légales : société fictive (SAS Le Domaine des Suricates, Chartreuse, SIRET et TVA fictifs signalés comme tels), numéro de commande, détail des tarifs, total TTC, absence de droit de rétractation, lien vers les CGV. TVA : à définir plus tard.
 - En local : `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 
 ---
@@ -170,8 +169,6 @@ NUXT_NEON_AUTH_COOKIE_SECRET=   # 32 caractères minimum
 SEED_MOT_DE_PASSE=              # mot de passe des comptes de démo
 STRIPE_SECRET_KEY=        # clé test uniquement (sk_test_...)
 STRIPE_WEBHOOK_SECRET=
-BREVO_API_KEY=
-MAIL_FROM=
 ```
 
 ---
