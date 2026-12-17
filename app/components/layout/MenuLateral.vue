@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ticket, User, X } from "lucide-vue-next";
+import { Globe, Ticket, X } from "lucide-vue-next";
 import { AnimatePresence, motion } from "motion-v";
 import { fondu, apparaitreEnCascade, glisserDepuisDroite } from "~/animations/apparitionCote";
 
@@ -7,6 +7,10 @@ const ouvert = defineModel<boolean>({ required: true });
 const { liens } = useNavigation();
 const route = useRoute();
 const localePath = useLocalePath();
+// Sur mobile, installation et changement de langue ne sont plus dans l'en-tête : ils sont ici.
+const { locale } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+const autreLangue = computed(() => (locale.value === "fr" ? "en" : "fr"));
 const dialogue = ref<HTMLDialogElement>();
 
 watch(ouvert, (valeur) => valeur && dialogue.value?.showModal(), {
@@ -43,6 +47,17 @@ watch(
       >
         <div class="flex items-center justify-between">
           <span class="text-sm font-medium text-galerie/60">{{ $t("menu.titre") }}</span>
+          <div class="ml-auto flex items-center sm:hidden">
+            <LayoutBoutonInstaller />
+            <UiIconButton
+              :label="`${autreLangue.toUpperCase()} – ${$t('header.changerLangue')}`"
+              :lang="autreLangue"
+              :to="switchLocalePath(autreLangue)"
+            >
+              <Globe class="size-5" aria-hidden="true" />
+              {{ autreLangue.toUpperCase() }}
+            </UiIconButton>
+          </div>
           <button
             type="button"
             autofocus
@@ -77,12 +92,9 @@ watch(
 
         <motion.div
           v-bind="apparaitreEnCascade(liens.length)"
-          class="mt-auto flex flex-col gap-3 pt-6"
+          class="mt-auto pt-6"
         >
-          <UiButton :to="localePath('/compte')" couleur="acacia" class="w-full">
-            <User aria-hidden="true" />
-            {{ $t("header.compte") }}
-          </UiButton>
+          <!-- Le compte est accessible par la pastille de l'en-tête : seul reste l'appel à l'action (terracotta). -->
           <UiButton :to="localePath('/billetterie')" class="w-full">
             <Ticket aria-hidden="true" />
             {{ $t("menu.reserver") }}
