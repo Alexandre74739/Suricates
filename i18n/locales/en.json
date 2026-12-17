@@ -1134,5 +1134,48 @@
         "texte": "Feeding times, animal talks, signs: throughout your visit, our keepers explain what threatens wildlife and how to protect it."
       }
     ]
+  },
+  "auth": {
+    "seo": {
+      "connexion": "Log in",
+      "inscription": "Create an account"
+    },
+    "connexion": {
+      "titre": "Welcome back to the burrow",
+      "texte": "Log in to book your tickets and find them again at any time.",
+      "bouton": "Log in",
+      "pasDeCompte": "No account yet?",
+      "lienInscription": "Create an account"
+    },
+    "inscription": {
+      "titre": "Join the colony",
+      "texte": "One account is all you need to book your tickets and find them later.",
+      "bouton": "Create my account",
+      "dejaUnCompte": "Already have an account?",
+      "lienConnexion": "Log in",
+      "verifierEmail": "Almost there! A confirmation email is on its way to {email}. Click the link inside, then log in."
+    },
+    "champs": {
+      "prenom": "First name",
+      "nom": "Last name",
+      "email": "Email address",
+      "motDePasse": "Password",
+      "aideMotDePasse": "At least 8 characters.",
+      "dateNaissance": "Date of birth",
+      "aideDateNaissance": "You must be {age} or over to create an account."
+    },
+    "deconnexion": "Log out",
+    "bonjour": "Hello {prenom}!",
+    "erreurs": {
+      "identifiants": "Incorrect email or password.",
+      "existe": "An account already exists with this address. Please log in instead.",
+      "motDePasseCourt": "Your password must be at least 8 characters long.",
+      "emailInvalide": "This email address doesn't look valid.",
+      "emailNonVerifie": "Please confirm your address first using the link we emailed you.",
+      "tropDeTentatives": "Too many attempts. Please wait a minute and try again.",
+      "generique": "A technical issue is preventing us from logging you in. Please try again shortly.",
+      "ageMinimum": "Sorry, you must be at least {age} to create an account. An adult can book tickets for the whole family.",
+      "dateNaissance": "Please enter a valid date of birth."
+    }
   }
 }

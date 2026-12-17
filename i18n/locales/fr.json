@@ -1134,5 +1134,48 @@
         "texte": "Nourrissages, animations, panneaux : tout au long de la visite, nos soigneurs expliquent ce qui menace la faune sauvage et comment la protéger."
       }
     ]
+  },
+  "auth": {
+    "seo": {
+      "connexion": "Connexion",
+      "inscription": "Créer un compte"
+    },
+    "connexion": {
+      "titre": "Bon retour au terrier",
+      "texte": "Connectez-vous pour réserver vos billets et les retrouver à tout moment.",
+      "bouton": "Se connecter",
+      "pasDeCompte": "Pas encore de compte ?",
+      "lienInscription": "Créer un compte"
+    },
+    "inscription": {
+      "titre": "Rejoindre la colonie",
+      "texte": "Un compte suffit pour réserver vos billets et les retrouver ensuite.",
+      "bouton": "Créer mon compte",
+      "dejaUnCompte": "Déjà un compte ?",
+      "lienConnexion": "Se connecter",
+      "verifierEmail": "Presque fini ! Un email de confirmation vient de partir vers {email}. Cliquez sur le lien qu'il contient, puis connectez-vous."
+    },
+    "champs": {
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "email": "Adresse email",
+      "motDePasse": "Mot de passe",
+      "aideMotDePasse": "8 caractères minimum.",
+      "dateNaissance": "Date de naissance",
+      "aideDateNaissance": "Il faut avoir {age} ans ou plus pour créer un compte."
+    },
+    "deconnexion": "Se déconnecter",
+    "bonjour": "Bonjour {prenom} !",
+    "erreurs": {
+      "identifiants": "Email ou mot de passe incorrect.",
+      "existe": "Un compte existe déjà avec cette adresse. Connectez-vous plutôt.",
+      "motDePasseCourt": "Le mot de passe doit faire au moins 8 caractères.",
+      "emailInvalide": "Cette adresse email ne semble pas valide.",
+      "emailNonVerifie": "Confirmez d'abord votre adresse grâce au lien reçu par email.",
+      "tropDeTentatives": "Trop de tentatives. Patientez une minute avant de réessayer.",
+      "generique": "Un souci technique nous empêche de vous connecter. Réessayez dans un instant.",
+      "ageMinimum": "Désolé, il faut avoir au moins {age} ans pour créer un compte. Un adulte peut réserver les billets pour toute la famille.",
+      "dateNaissance": "Indiquez une date de naissance valide."
+    }
   }
 }
