@@ -66,6 +66,12 @@ async function compteNeonAuth(email: string, nomComplet: string): Promise<string
   return user.id;
 }
 
+const COMMANDES_DEMO = [
+  { numero: "SUR-2026-00101", creeLe: "2026-07-20T18:42:00Z", dateVisite: "2026-08-14", nbPlein: 2, nbReduit: 2, nbGratuit: 1, entreeValidee: "2026-08-14T08:05:00Z" },
+  { numero: "SUR-2026-00238", creeLe: "2026-10-02T12:10:00Z", dateVisite: "2026-10-31", nbPlein: 2, nbReduit: 0, nbGratuit: 0 },
+  { numero: "SUR-2026-00412", creeLe: "2026-12-10T20:31:00Z", dateVisite: "2027-04-10", nbPlein: 1, nbReduit: 1, nbGratuit: 0 },
+];
+
 function dureeMinutes(slug: string, type: "FIXE" | "PONCTUELLE", heure?: string) {
   if (type === "PONCTUELLE") return 45;
   if (!heure) return null;
@@ -108,6 +114,29 @@ async function main() {
       },
     });
     equipe.set(identifiant, utilisateur.id);
+  }
+
+  for (const commande of COMMANDES_DEMO) {
+    const donnees = {
+      canal: "EN_LIGNE" as const,
+      statut: "PAYEE" as const,
+      utilisateurId: equipe.get("client"),
+      dateVisite: new Date(`${commande.dateVisite}T00:00:00Z`),
+      creeLe: new Date(commande.creeLe),
+      nbPlein: commande.nbPlein,
+      nbReduit: commande.nbReduit,
+      nbGratuit: commande.nbGratuit,
+      prixPleinCentimes: TARIFS_CENTIMES.PLEIN,
+      prixReduitCentimes: TARIFS_CENTIMES.REDUIT,
+      totalCentimes: commande.nbPlein * TARIFS_CENTIMES.PLEIN + commande.nbReduit * TARIFS_CENTIMES.REDUIT,
+      entreeValideeLe: commande.entreeValidee ? new Date(commande.entreeValidee) : null,
+      entreeValideeParId: commande.entreeValidee ? equipe.get("agent-accueil") : null,
+    };
+    await prisma.commande.upsert({
+      where: { numero: commande.numero },
+      update: donnees,
+      create: { numero: commande.numero, ...donnees },
+    });
   }
 
   const enclosParEspece = new Map<string, number>();
@@ -165,7 +194,7 @@ async function main() {
   }
 
   console.log(
-    `Seed terminé : ${ZONES.length} zones, ${enclosParEspece.size} enclos, ${ANIMATIONS.length} animations, ${EQUIPE.length} utilisateurs.`,
+    `Seed terminé : ${ZONES.length} zones, ${enclosParEspece.size} enclos, ${ANIMATIONS.length} animations, ${EQUIPE.length} utilisateurs, ${COMMANDES_DEMO.length} commandes.`,
   );
 }
 
