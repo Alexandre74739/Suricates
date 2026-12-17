@@ -1185,6 +1185,10 @@
       "billets": "Mes billets",
       "infos": "Mes informations",
       "parametres": "Paramètres"
+    },
+    "accueil": {
+      "titre": "Mon compte",
+      "texte": "Retrouvez vos billets, vos informations et vos paramètres au même endroit."
     }
   }
 }

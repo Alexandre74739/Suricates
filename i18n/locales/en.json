@@ -1185,6 +1185,10 @@
       "billets": "My tickets",
       "infos": "My details",
       "parametres": "Settings"
+    },
+    "accueil": {
+      "titre": "My account",
+      "texte": "Find your tickets, your details and your settings in one place."
     }
   }
 }
