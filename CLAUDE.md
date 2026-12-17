@@ -100,7 +100,7 @@ Modèles et champs **en français** (cohérence avec le MCD). Code technique (fo
 
 | Modèle | Rôle |
 | --- | --- |
-| `Utilisateur` | `authId` (Neon Auth, unique), email, nom, prénom, `role`, `pole?`, `actif` |
+| `Utilisateur` | `authId` (Neon Auth, unique), email, nom, prénom, `role`, `pole?`, `actif`, `langue` préférée (`FR`, `EN`) |
 | `Tarif` | `code` (`PLEIN`, `REDUIT`), `prixCentimes` — 2 lignes seulement |
 | `Parametre` | `jaugeJournaliere` — ligne unique |
 | `Commande` | `numero` (unique, ex. `SUR-2026-00412`), `utilisateurId?`, `canal` (`EN_LIGNE`, `GUICHET`), `dateVisite`, `nbPlein`, `nbReduit`, `nbGratuit` (moins de 3 ans), prix unitaires **copiés au moment de l'achat**, `totalCentimes`, `statut` (`EN_ATTENTE`, `PAYEE`, `EXPIREE`), `stripeSessionId?`, `venduParId?`, `entreeValideeLe?`, `entreeValideeParId?` |
