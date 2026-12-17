@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Globe, Grid2x2Plus, Menu, Ticket, User } from "lucide-vue-next";
+import { Globe, Menu, Ticket, User } from "lucide-vue-next";
 import logo from "~/assets/images/logos/logo-principal.svg";
 
 useHead({
@@ -60,9 +60,7 @@ const surHero = computed(() => route.meta.surHero === true);
             {{ autreLangue.toUpperCase() }}
           </UiIconButton>
 
-          <UiIconButton :label="$t('header.installer')">
-            <Grid2x2Plus class="size-5" aria-hidden="true" />
-          </UiIconButton>
+          <LayoutBoutonInstaller />
 
           <UiButton :to="localePath('/billetterie')" class="ml-2 max-md:hidden">
             <Ticket aria-hidden="true" />

@@ -50,6 +50,8 @@ export default defineNuxtConfig({
         }
       ]
     },
+    // Pas de service worker en dev (il y mettrait la page d'accueil en cache).
+    // L'installation reste testable en dev : Chrome et Edge n'exigent plus de SW (voir useInstallation).
     devOptions: {
       enabled: false,
       type: 'module'
@@ -111,6 +113,15 @@ export default defineNuxtConfig({
         // Tuile Windows (épinglage dans le menu Démarrer).
         { name: 'msapplication-TileColor', content: '#4F6B3E' },
         { name: 'msapplication-TileImage', content: '/icons/icon-192.png' }
+      ],
+      // Edge et Chrome peuvent émettre « beforeinstallprompt » avant que le JS de Nuxt soit chargé :
+      // ce script en tête de page le met de côté pour useInstallation.
+      script: [
+        {
+          innerHTML:
+            "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__invitePwa=e;window.dispatchEvent(new Event('invite-pwa'))});",
+          tagPosition: 'head'
+        }
       ]
     }
   },
