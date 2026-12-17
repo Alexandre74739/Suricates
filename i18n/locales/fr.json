@@ -446,6 +446,75 @@
       }
     }
   },
+  "infos": {
+    "seo": {
+      "titre": "Infos pratiques · Le Domaine des Suricates",
+      "description": "Horaires, tarifs, accès, parking et accessibilité : tout ce qu'il faut savoir pour préparer votre visite au Domaine des Suricates, en Chartreuse."
+    },
+    "hero": {
+      "titre": "Tout pour préparer votre visite",
+      "texte": "Quand venir, comment arriver jusqu'à nous, combien prévoir : on vous dit tout, pour qu'une fois sur place, votre seul souci soit de ne rien manquer des suricates.",
+      "alt": "Vue aérienne du parc : des cabines de téléphérique survolent les arbres aux couleurs d'automne, les toits de chaume des pavillons et une grande serre en dôme de verre"
+    },
+    "acces": {
+      "titre": "Venir et se garer",
+      "texte": "Le Domaine se niche au cœur du massif de la Chartreuse, à environ 45 minutes de Grenoble comme de Chambéry. Suivez la direction de Saint-Pierre-de-Chartreuse, puis laissez-vous guider par les panneaux.",
+      "bouton": "Découvrir le parc",
+      "pratique": {
+        "titre": "Bon à savoir",
+        "voiture": {
+          "titre": "En voiture",
+          "texte": "Par la D512, depuis Grenoble ou Chambéry."
+        },
+        "parking": {
+          "titre": "Parking gratuit",
+          "texte": "Devant l'entrée, avec places PMR et parking vélos."
+        },
+        "car": {
+          "titre": "En car",
+          "texte": "Des cars régionaux relient Grenoble au village."
+        },
+        "accessibilite": {
+          "titre": "Accessible à tous",
+          "texte": "Allées praticables en fauteuil, chiens d'assistance bienvenus."
+        }
+      }
+    },
+    "journee": {
+      "titre": "Une journée à votre rythme",
+      "texte": "Le Domaine se découvre en flânant, d'un enclos à l'autre. Quelques repères pour en profiter sans courir, des plus petits aux plus grands.",
+      "points": {
+        "duree": "Une demi-journée pour faire le tour, une journée pour ne rien manquer",
+        "entree": "Dernière entrée une heure avant la fermeture",
+        "repas": "Restaurants et aires de pique-nique tout au long du parcours"
+      },
+      "cadre": {
+        "titre": "Un œil sur la météo",
+        "texte": "Le parc se visite par tous les temps, mais en montagne le ciel change vite. Consultez les prévisions avant de prendre la route.",
+        "bouton": "Voir la météo",
+        "lien": "https://meteofrance.com"
+      }
+    },
+    "billet": {
+      "titre": "Votre billet en un clin d'œil",
+      "texte": "Un seul billet pour toute la famille, à réserver en ligne ou à acheter sur place le jour même. Les animations sont toutes comprises.",
+      "points": {
+        "date": "Billet daté, valable uniquement le jour choisi",
+        "avance": "Réservable jusqu'à 12 mois à l'avance",
+        "gratuit": "Gratuit pour les moins de 3 ans, qui comptent tout de même dans la jauge du jour"
+      },
+      "cadre": {
+        "titre": "Prêts à partir ?",
+        "texte": "Calculez votre itinéraire jusqu'à Saint-Pierre-de-Chartreuse, au cœur du massif.",
+        "bouton": "Calculer mon itinéraire",
+        "lien": "https://www.google.com/maps/dir/?api=1&destination=Saint-Pierre-de-Chartreuse"
+      }
+    },
+    "engagements": {
+      "titre": "Votre visite a du sens",
+      "texte": "Chaque billet soutient le bien-être de nos animaux et la sauvegarde de leurs cousins sauvages, au parc comme sur le terrain."
+    }
+  },
   "especesFiches": {
     "suricates": {
       "texte": "Pendant que la colonie creuse ses galeries, l'une d'elles se dresse toujours sur ses pattes arrière pour surveiller le ciel. Nos mascottes ont un cri différent pour chaque danger.",

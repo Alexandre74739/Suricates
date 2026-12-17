@@ -44,7 +44,7 @@ const listeVue = useInView(liste, { once: true, amount: "some" });
       class="absolute"
       :class="
         inverse
-          ? 'top-[60%] -left-20 w-44 rotate-100 sm:-left-24 sm:w-64 lg:top-[25%] lg:w-72 xl:-left-36 xl:w-96'
+          ? 'top-[15%] -left-20 w-44 rotate-100 sm:-left-24 sm:w-64 lg:top-[25%] lg:left-[calc(max(3rem,50%_-_36rem)_-_11rem)] lg:w-56 xl:left-[calc(max(3rem,50%_-_36rem)_-_12.5rem)] xl:w-64'
           : 'top-[55%] -right-24 w-56 -rotate-80 sm:-right-28 sm:w-72 lg:w-80 xl:-right-32 xl:w-104'
       "
     />

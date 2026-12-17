@@ -446,6 +446,75 @@
       }
     }
   },
+  "infos": {
+    "seo": {
+      "titre": "Visitor info · Le Domaine des Suricates",
+      "description": "Opening hours, prices, getting here, parking and accessibility: everything you need to plan your visit to Le Domaine des Suricates, in the Chartreuse mountains."
+    },
+    "hero": {
+      "titre": "Everything you need to plan your visit",
+      "texte": "When to come, how to get here, what to budget: we tell you everything, so that once you are here, your only worry is not missing a thing the meerkats get up to.",
+      "alt": "Aerial view of the park: cable car cabins glide over autumn-coloured trees, thatched pavilion roofs and a large glass dome greenhouse"
+    },
+    "acces": {
+      "titre": "Getting here and parking",
+      "texte": "The Domaine nestles in the heart of the Chartreuse mountains, about 45 minutes from both Grenoble and Chambéry. Head for Saint-Pierre-de-Chartreuse, then follow the signs.",
+      "bouton": "Discover the park",
+      "pratique": {
+        "titre": "Good to know",
+        "voiture": {
+          "titre": "By car",
+          "texte": "Take the D512 from Grenoble or Chambéry."
+        },
+        "parking": {
+          "titre": "Free parking",
+          "texte": "By the entrance, with disabled spaces and bike parking."
+        },
+        "car": {
+          "titre": "By coach",
+          "texte": "Regional coaches link Grenoble to the village."
+        },
+        "accessibilite": {
+          "titre": "Accessible to all",
+          "texte": "Wheelchair-friendly paths, assistance dogs welcome."
+        }
+      }
+    },
+    "journee": {
+      "titre": "A day at your own pace",
+      "texte": "The Domaine is best explored at a stroll, from one enclosure to the next. A few pointers to enjoy it without rushing, for young and old alike.",
+      "points": {
+        "duree": "Half a day to see it all, a full day to miss nothing",
+        "entree": "Last entry one hour before closing",
+        "repas": "Restaurants and picnic areas all along the route"
+      },
+      "cadre": {
+        "titre": "Keep an eye on the weather",
+        "texte": "The park is open in all weathers, but the mountain sky changes fast. Check the forecast before you set off.",
+        "bouton": "Check the weather",
+        "lien": "https://meteofrance.com"
+      }
+    },
+    "billet": {
+      "titre": "Your ticket at a glance",
+      "texte": "One ticket for the whole family, booked online or bought on site on the day. All shows are included.",
+      "points": {
+        "date": "Dated ticket, valid only on the chosen day",
+        "avance": "Bookable up to 12 months in advance",
+        "gratuit": "Free for under-3s, who still count towards the daily capacity"
+      },
+      "cadre": {
+        "titre": "Ready to go?",
+        "texte": "Plan your route to Saint-Pierre-de-Chartreuse, in the heart of the mountains.",
+        "bouton": "Plan my route",
+        "lien": "https://www.google.com/maps/dir/?api=1&destination=Saint-Pierre-de-Chartreuse"
+      }
+    },
+    "engagements": {
+      "titre": "A visit that makes a difference",
+      "texte": "Every ticket supports the well-being of our animals and the protection of their wild cousins, here at the park and in the field."
+    }
+  },
   "especesFiches": {
     "suricates": {
       "texte": "While the colony digs its burrows, one of them always stands on its hind legs to watch the sky. Our mascots have a different call for every danger.",
