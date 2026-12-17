@@ -2,7 +2,8 @@
 import type { PropType } from "vue";
 import { ArrowRight } from "lucide-vue-next";
 
-type Zone = ReturnType<typeof useZones>["zones"]["value"][number];
+// useZones est asynchrone : Awaited pour typer son résultat, pas la promesse.
+type Zone = Awaited<ReturnType<typeof useZones>>["zones"]["value"][number];
 type Species = ReturnType<ReturnType<typeof useFichesEspeces>["fiche"]>;
 
 const props = defineProps({

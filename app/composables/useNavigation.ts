@@ -18,7 +18,8 @@ export function useNavigation() {
   // obtenus par localePath laissait le lien figé sur l'ancienne langue après un changement.
   // Une sous-page (parc-id) garde le lien de sa section actif.
   const liens = computed(() => {
-    const actuelle = routeBaseName(route) ?? "";
+    // Un nom de route peut être un symbol : on le ramène à une chaîne.
+    const actuelle = String(routeBaseName(route) ?? "");
     return pages.map((page) => ({
       label: t(page.cle),
       to: localePath(page.to),
