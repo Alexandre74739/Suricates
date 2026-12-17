@@ -90,7 +90,8 @@ export default defineNuxtConfig({
       'legal-confidentialite': { en: '/privacy' },
       'legal-cookies': { en: '/cookies' },
       'compte': { en: '/account' },
-      'compte-billets': { en: '/account/tickets' }
+      'compte-billets': { en: '/account/tickets' },
+      'compte-parametres': { en: '/account/settings' }
     }
   },
   // NEON_AUTH_BASE_URL est écrite dans .env par `neon deploy` ; NUXT_NEON_AUTH_BASE_URL la remplace si besoin.

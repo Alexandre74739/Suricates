@@ -1186,6 +1186,41 @@
       "infos": "My details",
       "parametres": "Settings"
     },
+    "parametres": {
+      "titre": "Settings",
+      "texte": "Set up your Domaine des Suricates customer space: website language, app, personal data and account deletion.",
+      "erreur": "Saving failed. Please try again.",
+      "langue": {
+        "titre": "Language",
+        "texte": "The Domaine des Suricates website is available in French and English. Your choice is saved to your account and follows you on all your devices."
+      },
+      "application": {
+        "titre": "App",
+        "texte": "Add the park to the home screen of your phone or computer: opening hours, park map and the show programme stay at hand, even with a weak signal along the paths.",
+        "bouton": "Install the app"
+      },
+      "donnees": {
+        "titre": "My data",
+        "texte": "Download a copy of everything we know about you: your identity, your preferences and your order history, in a JSON file any software can read.",
+        "exporter": "Download my data"
+      },
+      "droits": {
+        "titre": "Your rights",
+        "texte": "We only collect what is needed to manage your tickets: no payment data is kept and nothing is sold. You can view, correct or erase your information at any time, and object to its use."
+      },
+      "aide": {
+        "titre": "Need help?",
+        "texte": "A question about your account, a ticket or your visit? Our welcome team answers every day during opening hours."
+      },
+      "suppression": {
+        "titre": "Delete my account",
+        "texte": "Your name, email and preferred language are erased, and you are logged out. Your orders are kept for our accounts, but anonymised: nothing links them to you any more. This cannot be undone.",
+        "ouvrir": "Delete my account",
+        "confirmation": "Confirm with your password",
+        "bouton": "Delete for good",
+        "annuler": "Cancel"
+      }
+    },
     "accueil": {
       "titre": "My account",
       "texte": "Find your tickets, your details and your settings in one place."

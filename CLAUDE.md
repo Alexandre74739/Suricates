@@ -79,7 +79,7 @@ pages/
 ├── infos-pratiques/index.vue                                  tous
 ├── connexion/index.vue, inscription/index.vue                 visiteur non connecté
 ├── legal/ (mentions-legales, cgv, confidentialite)            tous
-├── compte/index.vue, billets.vue                              client
+├── compte/index.vue, billets.vue, parametres/index.vue       client
 ├── employe/
 │   ├── index.vue                 Mon tableau de bord          tous les employés
 │   ├── equipe.vue                Équipe du jour               tous les employés (affectations : adjoint, admin)

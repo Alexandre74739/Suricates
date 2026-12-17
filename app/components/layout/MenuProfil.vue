@@ -23,7 +23,7 @@ const liens = computed(() =>
           icone: UserRound,
         },
         {
-          to: "/compte#parametres",
+          to: "/compte/parametres",
           cle: "compte.nav.parametres",
           icone: Settings,
         },

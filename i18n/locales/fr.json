@@ -1186,6 +1186,41 @@
       "infos": "Mes informations",
       "parametres": "Paramètres"
     },
+    "parametres": {
+      "titre": "Paramètres",
+      "texte": "Réglez votre espace client du Domaine des Suricates : langue du site, application, données personnelles et suppression du compte.",
+      "erreur": "L'enregistrement a échoué. Réessayez.",
+      "langue": {
+        "titre": "Langue",
+        "texte": "Le site du Domaine des Suricates existe en français et en anglais. Votre choix est enregistré sur votre compte et vous suit sur tous vos appareils."
+      },
+      "application": {
+        "titre": "Application",
+        "texte": "Installez le Domaine sur l'écran d'accueil de votre téléphone ou de votre ordinateur : horaires, plan du parc et programme des animations restent à portée de main, même avec peu de réseau dans les allées.",
+        "bouton": "Installer l'application"
+      },
+      "donnees": {
+        "titre": "Mes données",
+        "texte": "Téléchargez une copie de tout ce que nous savons de vous : votre identité, vos préférences et l'historique de vos commandes, dans un fichier JSON lisible par n'importe quel logiciel.",
+        "exporter": "Télécharger mes données"
+      },
+      "droits": {
+        "titre": "Vos droits",
+        "texte": "Nous ne collectons que le nécessaire pour gérer vos billets : aucune donnée de paiement n'est conservée et rien n'est revendu. Vous pouvez à tout moment consulter, corriger ou effacer vos informations, et vous opposer à leur utilisation."
+      },
+      "aide": {
+        "titre": "Besoin d'aide ?",
+        "texte": "Une question sur votre compte, un billet ou votre venue au parc ? L'équipe d'accueil vous répond tous les jours pendant les heures d'ouverture."
+      },
+      "suppression": {
+        "titre": "Supprimer mon compte",
+        "texte": "Votre nom, votre email et votre langue préférée sont effacés, et vous êtes déconnecté. Vos commandes restent conservées pour notre comptabilité, mais anonymisées : plus rien ne les relie à vous. C'est définitif.",
+        "ouvrir": "Supprimer mon compte",
+        "confirmation": "Confirmez avec votre mot de passe",
+        "bouton": "Supprimer définitivement",
+        "annuler": "Annuler"
+      }
+    },
     "accueil": {
       "titre": "Mon compte",
       "texte": "Retrouvez vos billets, vos informations et vos paramètres au même endroit."
