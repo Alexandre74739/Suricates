@@ -16,7 +16,7 @@ Application web de gestion d'un zoo fictif, **Le Domaine des Suricates** (parc a
 | Polices | `@nuxt/fonts` (Rubik Dirt, Lexend) |
 | Base de données | PostgreSQL sur Neon |
 | ORM | Prisma |
-| Authentification | Neon Auth (email/mot de passe + Google) |
+| Authentification | Neon Auth (email/mot de passe uniquement, comptes réservés aux 18 ans et plus) |
 | Paiement | Stripe en **mode test uniquement** |
 | Mails transactionnels | Brevo |
 
@@ -165,7 +165,9 @@ Palette « Terrier et acacia » :
 
 ```
 DATABASE_URL=
-NEON_AUTH_...=            # selon la config Neon Auth
+NEON_AUTH_BASE_URL=             # écrite par `neon deploy`
+NUXT_NEON_AUTH_COOKIE_SECRET=   # 32 caractères minimum
+SEED_MOT_DE_PASSE=              # mot de passe des comptes de démo
 STRIPE_SECRET_KEY=        # clé test uniquement (sk_test_...)
 STRIPE_WEBHOOK_SECRET=
 BREVO_API_KEY=
