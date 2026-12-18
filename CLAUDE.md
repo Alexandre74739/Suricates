@@ -17,32 +17,32 @@ Application web de gestion d'un zoo fictif, **Le Domaine des Suricates** (parc a
 | Base de données | PostgreSQL sur Neon |
 | ORM | Prisma |
 | Authentification | Neon Auth (email/mot de passe uniquement, comptes réservés aux 18 ans et plus) |
-| Paiement | Stripe en **mode test uniquement** |
+| Paiement | **Simulé** (aucun prestataire, aucune donnée bancaire) |
 
 ---
 
 ## Le produit en bref
 
 - Le zoo est **payant**. Billet daté valable uniquement à la date choisie, réservable jusqu'à **12 mois** à l'avance.
-- **Deux tarifs** : plein tarif (20 €, à partir de 13 ans) et réduit (12 €, de 3 à 12 ans et personnes en situation de handicap). Les prix sont **modifiables par l'admin**, seulement ces deux-là. En attendant le branchement de la table `Tarif`, ils sont codés en dur dans `shared/parc.ts`.
+- **Deux tarifs** : plein tarif (20 €, à partir de 13 ans) et réduit (12 €, de 3 à 12 ans et personnes en situation de handicap). Les prix sont **modifiables par l'admin**, seulement ces deux-là. Ils sont lus dans la table `Tarif` (`/api/tarifs`).
 - **Moins de 3 ans : gratuit**, mais ils sont déclarés dans la commande et **comptent dans la jauge**. Ce n'est pas un troisième tarif.
 - **Jauge journalière** fixée par l'admin. Les ventes en ligne et au guichet comptent dans la même jauge.
 - **Aucun remboursement** (billet de loisir daté, exclu du droit de rétractation — art. L221-28 du Code de la consommation). À afficher dans les CGV et sur le billet.
 - **Billet unique par commande** (ex. « 2 plein tarif + 1 réduit »), pas de billet nominatif, pas de nombre maximum.
 - **Horaires** : 10 h – 17 h d'octobre à mars, 9 h 30 – 18 h 30 d'avril à juin et en septembre, 9 h 30 – 19 h 30 en juillet-août. Dernière entrée 1 h avant la fermeture.
 - **Fermetures** : fermeture annuelle du 5 janvier au 6 février (repos des animaux), et les 1er janvier, 1er mai et 25 décembre. Les autres jours fériés sont ouverts.
-- Horaires et fermeture annuelle **codés en dur** dans `shared/parc.ts`, pas en base. Les jours fériés fermés y seront ajoutés avec la billetterie.
+- Horaires, fermeture annuelle et jours fériés fermés **codés en dur** dans `shared/parc.ts`, pas en base, avec les règles de dates de la billetterie (`estFerme`, `estReservable`).
 - **Animations** : gratuites, en accès libre, **sans réservation**. Deux types : à horaire fixe quotidien (nourrissages) ou ponctuelles (show des suricates). Publiées directement par les employés du pôle animations ; l'admin peut tout modifier, retirer ou créer.
 - **Animaux suivis par enclos** (espèce + effectif), jamais individuellement.
 
 ### Parcours d'achat
 
-1. **En ligne** — compte obligatoire. Le client choisit date + quantités → Stripe Checkout → le webhook Stripe confirme → la commande passe en `PAYEE` → le billet et la facture sont téléchargeables en PDF depuis la confirmation et Mes billets. Aucun envoi d'email.
+1. **En ligne** — compte obligatoire. Le client choisit date + quantités → page de paiement simulé (acceptation des CGV) → `POST /api/commandes` vérifie la jauge et crée la commande, payée d'office → page de confirmation avec le billet (qui vaut facture), imprimable ou enregistrable en PDF via le navigateur. Aucun envoi d'email.
 2. **Au guichet** (caisse vente) — **sans compte**, aucune saisie de données client. L'agent choisit les quantités pour le jour même, encaisse (le moyen de paiement n'est pas enregistré), remet un bracelet. L'entrée est validée automatiquement.
 
-### Entrée au parc (pas de QR code)
+### Entrée au parc
 
-- **Caisse contrôle** pour les achats en ligne : l'agent cherche par numéro de commande ou nom, vérifie la date (et le justificatif du tarif réduit en cas de doute), remet le bracelet, clique « Valider l'entrée ».
+- **Caisse contrôle** pour les achats en ligne : l'agent scanne le QR code du billet (il ne contient que le numéro de commande) ou cherche par numéro ou nom, vérifie la date (et le justificatif du tarif réduit en cas de doute), remet le bracelet, clique « Valider l'entrée ».
 - **Caisse vente** pour les achats sur place : entrée validée à l'achat.
 
 ---
@@ -102,7 +102,7 @@ Modèles et champs **en français** (cohérence avec le MCD). Code technique (fo
 | `Utilisateur` | `authId` (Neon Auth, unique), email, nom, prénom, `role`, `pole?`, `actif`, `langue` préférée (`FR`, `EN`) |
 | `Tarif` | `code` (`PLEIN`, `REDUIT`), `prixCentimes` — 2 lignes seulement |
 | `Parametre` | `jaugeJournaliere` — ligne unique |
-| `Commande` | `numero` (unique, ex. `SUR-2026-00412`), `utilisateurId?`, `canal` (`EN_LIGNE`, `GUICHET`), `dateVisite`, `nbPlein`, `nbReduit`, `nbGratuit` (moins de 3 ans), prix unitaires **copiés au moment de l'achat**, `totalCentimes`, `statut` (`EN_ATTENTE`, `PAYEE`, `EXPIREE`), `stripeSessionId?`, `venduParId?`, `entreeValideeLe?`, `entreeValideeParId?` |
+| `Commande` | `numero` (unique, ex. `SUR-2026-K7QX4M`, tiré au hasard : impossible à deviner), `utilisateurId?`, `canal` (`EN_LIGNE`, `GUICHET`), `dateVisite`, `nbPlein`, `nbReduit`, `nbGratuit` (moins de 3 ans), prix unitaires **copiés au moment de l'achat**, `totalCentimes`, `venduParId?`, `entreeValideeLe?`, `entreeValideeParId?`. Pas de statut : une commande existe = elle est payée |
 | `Zone`, `Espece`, `Enclos` | Enclos = une espèce + effectif + état (`OUVERT`, `FERME`, `TRAVAUX`) |
 | `Animation` | `type` (`FIXE`, `PONCTUELLE`), `heure` (si fixe), `dateHeure` (si ponctuelle), durée, `enclosId?`, `creeParId`, `active` |
 | `Tache` | type (`SOIN`, `NOURRISSAGE`, `NETTOYAGE`, `ACCUEIL`, `ANIMATION`), `enclosId?`, `assigneeId`, `creeParId`, date prévue, statut, compte rendu |
@@ -114,7 +114,7 @@ Modèles et champs **en français** (cohérence avec le MCD). Code technique (fo
 - **Montants en centimes** (entiers), jamais en flottants.
 - **Prix figés dans la commande** : un changement de tarif ne modifie jamais une commande existante.
 - **Dates** stockées en UTC, affichées en `Europe/Paris`.
-- **Jauge** : vérifiée côté serveur à la création de la session Stripe et à la vente au guichet (somme `nbPlein + nbReduit + nbGratuit` des commandes `PAYEE` de la date). Aucune vente possible un jour de fermeture.
+- **Jauge** : vérifiée côté serveur, dans une transaction sérialisable, à l'achat en ligne et à la vente au guichet (somme `nbPlein + nbReduit + nbGratuit` des commandes de la date, `server/utils/billetterie.ts`). Aucune vente possible un jour de fermeture.
 - **Suppression** : un employé supprimé ne supprime pas l'historique (`onDelete: SetNull`). Préférer la désactivation (`actif = false`).
 - Toute évolution du schéma passe par `prisma migrate dev` avec une migration nommée.
 
@@ -122,17 +122,15 @@ Modèles et champs **en français** (cohérence avec le MCD). Code technique (fo
 
 ## Paiement
 
-- **Stripe Checkout** en mode test. Carte de démo : `4242 4242 4242 4242`, date future, CVC quelconque.
-- La commande ne passe en `PAYEE` que via le **webhook** `checkout.session.completed`, avec vérification de signature. Jamais depuis la page de retour.
-- Le webhook doit être **idempotent** (un même événement reçu deux fois ne traite pas deux fois la commande).
-- Le billet PDF porte toutes les mentions légales : société fictive (SAS Le Domaine des Suricates, Chartreuse, SIRET et TVA fictifs signalés comme tels), numéro de commande, détail des tarifs, total TTC, absence de droit de rétractation, lien vers les CGV. TVA : à définir plus tard.
-- En local : `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+- **Paiement simulé** : pas de Stripe ni d'autre prestataire. La page affiche clairement « Paiement simulé » et ne demande aucune coordonnée bancaire.
+- La commande est créée directement à la validation du paiement simulé, après vérification serveur de la date, de la jauge et de l'acceptation des CGV.
+- **Billet imprimable** (`components/billetterie/Billet.vue`) : QR code du numéro de commande généré côté serveur (`uqr`), page HTML avec styles d'impression, « Enregistrer en PDF » via la fenêtre d'impression du navigateur. Pas de librairie PDF. Il vaut facture et porte toutes les mentions légales : société fictive (SAS Le Domaine des Suricates, Chartreuse, SIRET et TVA fictifs signalés comme tels), numéro de commande, détail des tarifs, total TTC, absence de droit de rétractation, lien vers les CGV. TVA : à définir plus tard.
 
 ---
 
 ## Sécurité et RGPD
 
-- Collecter le **minimum** : aucune donnée client au guichet, aucune donnée de paiement stockée (Stripe s'en charge).
+- Collecter le **minimum** : aucune donnée client au guichet, aucune donnée de paiement (paiement simulé).
 - Le dashboard admin affiche des **statistiques agrégées**. L'accès au détail d'un client est tracé dans `JournalAcces`.
 - Le client peut **exporter** et **supprimer** ses données depuis Mon compte. À la suppression, les commandes sont conservées (obligation comptable) mais détachées du compte.
 - Aucun secret dans le code : tout passe par `.env` et `runtimeConfig`.
@@ -167,8 +165,6 @@ DATABASE_URL=
 NEON_AUTH_BASE_URL=             # écrite par `neon deploy`
 NUXT_NEON_AUTH_COOKIE_SECRET=   # 32 caractères minimum
 SEED_MOT_DE_PASSE=              # mot de passe des comptes de démo
-STRIPE_SECRET_KEY=        # clé test uniquement (sk_test_...)
-STRIPE_WEBHOOK_SECRET=
 ```
 
 ---
@@ -190,8 +186,8 @@ Le seed doit créer de quoi faire la démo en classe : un admin, un adjoint et u
 
 - Respecter ce cadrage. En cas de contradiction entre une demande et ce fichier, **le signaler** avant de coder.
 - Toujours vérifier les droits côté serveur dans chaque route API, en plus du middleware de page.
-- Ne jamais réintroduire : QR code, réservation d'animations, membres de famille, billets nominatifs, pass annuel, remboursements.
-- Ne jamais utiliser de clé Stripe live.
+- Ne jamais réintroduire : réservation d'animations, membres de famille, billets nominatifs, pass annuel, remboursements.
+- Ne pas réintroduire Stripe ni de librairie PDF sans le demander.
 - Interface en français. Textes courts, ton chaleureux.
 - Avant d'ajouter une dépendance, vérifier qu'elle est nécessaire.
 
