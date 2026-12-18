@@ -3,6 +3,7 @@ import {
   ChartColumn,
   House,
   LayoutDashboard,
+  PawPrint,
   Settings,
   ShieldCheck,
   ShoppingCart,
@@ -81,6 +82,13 @@ export function useMenuEspace() {
       icone: ChartColumn,
       section: "Pôle accueil",
       exigences: { pole: "ACCUEIL" },
+    },
+    {
+      to: "/employe/soins",
+      libelle: "Soins",
+      icone: PawPrint,
+      section: "Pôle soins",
+      exigences: { pole: "SOINS" },
     },
   ]);
 
