@@ -1,3 +1,5 @@
+import { aujourdhuiAParis } from "./parc";
+
 // Règles d'accès communes aux middlewares de page (app/middleware) et aux routes API (server/utils/utilisateur.ts).
 // Les valeurs reprennent les enums Role et Pole du schéma Prisma.
 
@@ -46,11 +48,6 @@ export function redirectionSure(valeur: unknown) {
 
 // Âge minimum pour ouvrir un compte : le compte sert à payer des billets, il faut être majeur.
 export const AGE_MINIMUM_COMPTE = 18;
-
-// Date du jour à Paris, au format AAAA-MM-JJ.
-function aujourdhuiAParis(maintenant = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(maintenant);
-}
 
 // Dernière date de naissance autorisée (AAAA-MM-JJ) : avoir AGE_MINIMUM_COMPTE ans aujourd'hui.
 export function naissanceMaximum(maintenant = new Date()) {

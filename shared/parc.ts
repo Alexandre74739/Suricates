@@ -19,3 +19,39 @@ export const JOURS_FERIES_FERMES: JourDuMois[] = [
 ];
 
 export const PLAN_PDF = "/plan-du-domaine-des-suricates.pdf";
+
+export const MOIS_RESERVATION_MAX = 12;
+
+// Les dates de visite circulent au format AAAA-MM-JJ, sans heure : elles se comparent comme des chaînes.
+export function aujourdhuiAParis(maintenant = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(maintenant);
+}
+
+function decouper(date: string) {
+  const [annee = 0, mois = 0, jour = 0] = date.split("-").map(Number);
+  return { annee, mois, jour };
+}
+
+export function dateMaxReservation(aujourdhui: string) {
+  const { annee, mois, jour } = decouper(aujourdhui);
+  return new Date(Date.UTC(annee, mois - 1 + MOIS_RESERVATION_MAX, jour)).toISOString().slice(0, 10);
+}
+
+export function estFerme(date: string) {
+  const { mois, jour } = decouper(date);
+  const rang = mois * 100 + jour;
+  const { debut, fin } = FERMETURE_HIVERNALE;
+  if (rang >= debut.mois * 100 + debut.jour && rang <= fin.mois * 100 + fin.jour) return true;
+  return JOURS_FERIES_FERMES.some((f) => f.mois === mois && f.jour === jour);
+}
+
+export function estReservable(date: string, aujourdhui = aujourdhuiAParis()) {
+  return date >= aujourdhui && date <= dateMaxReservation(aujourdhui) && !estFerme(date);
+}
+
+// Basse saison d'octobre à mars, moyenne d'avril à juin et en septembre, haute en juillet-août.
+export function saisonDu(date: string) {
+  const { mois } = decouper(date);
+  const cle = mois >= 7 && mois <= 8 ? "haute" : mois >= 4 && mois <= 9 ? "moyenne" : "basse";
+  return SAISONS.find((s) => s.cle === cle)!;
+}
