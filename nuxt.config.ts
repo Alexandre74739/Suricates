@@ -91,6 +91,7 @@ export default defineNuxtConfig({
       'legal-cookies': { en: '/cookies' },
       'compte': { en: '/account' },
       'compte-billets': { en: '/account/tickets' },
+      'compte-informations': { en: '/account/details' },
       'compte-parametres': { en: '/account/settings' }
     }
   },

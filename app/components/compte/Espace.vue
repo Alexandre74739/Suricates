@@ -8,7 +8,7 @@ const route = useRoute();
 const LIENS = [
   { to: "/compte", cle: "header.compte", icone: House },
   { to: "/compte#billets", cle: "compte.nav.billets", icone: Ticket },
-  { to: "/compte#informations", cle: "compte.nav.infos", icone: UserRound },
+  { to: "/compte/informations", cle: "compte.nav.infos", icone: UserRound },
   { to: "/compte/parametres", cle: "compte.nav.parametres", icone: Settings },
 ];
 const liens = computed(() =>

@@ -18,7 +18,7 @@ const liens = computed(() =>
         { to: "/compte", cle: "header.compte", icone: House },
         { to: "/compte#billets", cle: "compte.nav.billets", icone: Ticket },
         {
-          to: "/compte#informations",
+          to: "/compte/informations",
           cle: "compte.nav.infos",
           icone: UserRound,
         },

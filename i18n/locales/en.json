@@ -1186,6 +1186,46 @@
       "infos": "My details",
       "parametres": "Settings"
     },
+    "informations": {
+      "titre": "My details",
+      "texte": "Keep your account up to date: your name so we can find you at the park entrance, your email address and password to sign in.",
+      "identite": {
+        "titre": "Identity",
+        "texte": "So we can find your order at the park entrance.",
+        "bouton": "Save",
+        "ok": "Saved!"
+      },
+      "email": {
+        "titre": "Email address",
+        "texte": "Your login.",
+        "actuelle": "Current address",
+        "nouvelle": "New address",
+        "bouton": "Change address",
+        "ok": "Address changed: from now on, sign in with {email}."
+      },
+      "motDePasse": {
+        "titre": "Password",
+        "texte": "At least 8 characters. Your other devices will be signed out.",
+        "actuel": "Current password",
+        "nouveau": "New password",
+        "bouton": "Change password",
+        "ok": "Password changed!"
+      },
+      "erreurs": {
+        "reseau": "No internet connection. Check your network, then try again.",
+        "session": "Your session has expired. Please sign in again to continue.",
+        "tropDeTentatives": "Too many attempts. Please wait a minute before trying again.",
+        "identite": "Enter a first and last name, up to 80 characters each.",
+        "memeEmail": "This is already your current address.",
+        "emailInvalide": "This email address doesn't look valid.",
+        "emailIndisponible": "This address can't be used. Check it or choose another one.",
+        "motDePasseActuel": "Your current password is incorrect.",
+        "memeMotDePasse": "Choose a password different from your current one.",
+        "motDePasseCourt": "Your new password must be at least 8 characters long.",
+        "motDePasseLong": "Your new password must not exceed 128 characters.",
+        "generique": "Saving didn't go through. Please try again in a moment."
+      }
+    },
     "parametres": {
       "titre": "Settings",
       "texte": "Set up your Domaine des Suricates customer space: website language, app, personal data and account deletion.",
