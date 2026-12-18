@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
+import type { OptionChoix } from "~/components/ui/Choix.vue";
 
 export interface BoutonBloc {
   libelle: string;
@@ -10,19 +11,13 @@ export interface BoutonBloc {
   action?: () => void;
 }
 
-export interface ChoixBloc {
-  valeur: string;
-  libelle: string;
-  lang?: string;
-}
-
 withDefaults(
   defineProps<{
     titre: string;
     texte: string;
     alerte?: boolean;
     boutons?: BoutonBloc[];
-    choix?: ChoixBloc[];
+    choix?: OptionChoix[];
   }>(),
   { alerte: false, boutons: () => [], choix: () => [] },
 );
@@ -47,24 +42,13 @@ const titreId = useId();
     </h2>
     <p class="mt-2 max-w-2xl leading-relaxed text-galerie/75">{{ texte }}</p>
 
-    <div
+    <UiChoix
       v-if="choix.length"
-      role="radiogroup"
+      v-model="choisi"
+      :options="choix"
       :aria-labelledby="titreId"
-      class="mt-6 flex flex-wrap gap-3"
-    >
-      <UiButton
-        v-for="option in choix"
-        :key="option.valeur"
-        role="radio"
-        :aria-checked="choisi === option.valeur"
-        :lang="option.lang"
-        :couleur="choisi === option.valeur ? 'acacia' : 'sable'"
-        @click="choisi = option.valeur"
-      >
-        {{ option.libelle }}
-      </UiButton>
-    </div>
+      class="mt-6"
+    />
 
     <div v-if="boutons.length" class="mt-6 flex flex-wrap gap-3">
       <UiButton
