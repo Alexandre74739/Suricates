@@ -1,5 +1,7 @@
 import { createAuthClient } from "@neondatabase/auth";
 import { BetterAuthVanillaAdapter } from "@neondatabase/auth/vanilla/adapters";
+// Les utilitaires h3 ne sont auto-importés que dans server/ : ici, import explicite.
+import { appendResponseHeader } from "h3";
 import { espaceDuRole, type UtilisateurConnecte } from "#shared/droits";
 
 // Adaptateur explicite (c'est déjà celui par défaut) : sans lui, TypeScript ne sait pas
