@@ -137,3 +137,22 @@
     cursor: pointer;
   }
 }
+
+/* Impression du billet (page de confirmation) : seul le contenu de la page est imprimé,
+   sans en-tête ni pied de page du site, couleurs de fond comprises. */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body:has(.zone-impression) {
+    background: white;
+  }
+  body:has(.zone-impression) #__nuxt > :not(main) {
+    display: none;
+  }
+  .zone-impression {
+    print-color-adjust: exact;
+    break-inside: avoid;
+  }
+}
