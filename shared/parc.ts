@@ -55,3 +55,8 @@ export function saisonDu(date: string) {
   const cle = mois >= 7 && mois <= 8 ? "haute" : mois >= 4 && mois <= 9 ? "moyenne" : "basse";
   return SAISONS.find((s) => s.cle === cle)!;
 }
+
+export function derniereEntree(fermeture: string) {
+  const [heures = 0, minutes = 0] = fermeture.split(":").map(Number);
+  return `${String(heures - 1).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
