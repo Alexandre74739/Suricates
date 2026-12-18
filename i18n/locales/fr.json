@@ -1263,7 +1263,18 @@
     },
     "accueil": {
       "titre": "Mon compte",
-      "texte": "Retrouvez vos billets, vos informations et vos paramètres au même endroit."
+      "texte": "Bienvenue dans votre terrier ! Vos derniers billets, de quoi préparer votre prochaine sortie au parc et tous les réglages de votre compte vous attendent ici.",
+      "visite": {
+        "titre": "Préparer ma visite",
+        "texte": "Les zones du parc, le programme des animations, les infos pratiques et la billetterie pour fixer votre prochaine date."
+      },
+      "reglages": {
+        "titre": "Mon compte",
+        "texte": "Compte de {nom}, relié à l'adresse {email}. Vos billets, vos informations et vos préférences sont à portée de patte."
+      },
+      "derniers": "Mes derniers billets",
+      "voirPlus": "Voir tous mes billets",
+      "derniersTexte": "Vos trois derniers achats, du plus récent au plus ancien."
     },
     "commandes": {
       "titre": "Mes billets",

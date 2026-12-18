@@ -38,41 +38,47 @@ const statut = computed(() => {
 
 <template>
   <li
-    class="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-white p-5 ring-1 ring-galerie/10 sm:flex-nowrap"
+    class="@container relative rounded-2xl bg-white p-5 ring-1 ring-galerie/10"
+    :class="{
+      'transition hover:bg-sauge/15 hover:ring-terracotta/50': commande.aVenir,
+    }"
   >
-    <CompteCommandesVignette
-      :date-visite="commande.dateVisite"
-      :a-venir="commande.aVenir"
-    />
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-4 @xl:flex-nowrap">
+      <CompteCommandesVignette
+        :date-visite="commande.dateVisite"
+        :a-venir="commande.aVenir"
+      />
 
-    <div class="min-w-0 flex-1">
-      <p class="font-semibold first-letter:uppercase">
-        {{ formatDateLongue(commande.dateVisite) }}
-      </p>
-      <p class="text-sm text-galerie/70">
-        {{ $t("compte.commandes.personnes", personnes) }} ·
-        {{ formatPrix(commande.totalCentimes) }}
-      </p>
-      <p class="font-mono text-xs text-galerie/55">{{ commande.numero }}</p>
+      <div class="min-w-0 grow basis-[calc(100%-5.25rem)] @xl:basis-0">
+        <p class="font-semibold first-letter:uppercase">
+          {{ formatDateLongue(commande.dateVisite) }}
+        </p>
+        <p class="text-sm text-galerie/70">
+          {{ $t("compte.commandes.personnes", personnes) }} ·
+          {{ formatPrix(commande.totalCentimes) }}
+        </p>
+        <p class="font-mono text-xs text-galerie/55">{{ commande.numero }}</p>
+      </div>
+
+      <span
+        class="rounded-full px-3 py-1 text-xs font-semibold first-letter:uppercase"
+        :class="
+          commande.aVenir
+            ? 'bg-terracotta-pale text-terracotta-fonce'
+            : 'bg-sable text-galerie/70'
+        "
+      >
+        {{ statut }}
+      </span>
+      <UiButton
+        v-if="commande.aVenir"
+        taille="xs"
+        class="after:absolute after:inset-0 after:rounded-2xl"
+        @click="$emit('voir', commande.numero)"
+      >
+        <Ticket aria-hidden="true" />
+        {{ $t("compte.commandes.voir") }}
+      </UiButton>
     </div>
-
-    <span
-      class="rounded-full px-3 py-1 text-xs font-semibold first-letter:uppercase"
-      :class="
-        commande.aVenir
-          ? 'bg-terracotta-pale text-terracotta-fonce'
-          : 'bg-sable text-galerie/70'
-      "
-    >
-      {{ statut }}
-    </span>
-    <UiButton
-      v-if="commande.aVenir"
-      taille="xs"
-      @click="$emit('voir', commande.numero)"
-    >
-      <Ticket aria-hidden="true" />
-      {{ $t("compte.commandes.voir") }}
-    </UiButton>
   </li>
 </template>

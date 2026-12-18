@@ -1263,7 +1263,18 @@
     },
     "accueil": {
       "titre": "My account",
-      "texte": "Find your tickets, your details and your settings in one place."
+      "texte": "Welcome to your burrow! Your latest tickets, everything you need to plan your next day at the park and all your account settings are waiting for you here.",
+      "visite": {
+        "titre": "Plan my visit",
+        "texte": "The park's zones, the show programme, practical information and the ticket office to pick your next date."
+      },
+      "reglages": {
+        "titre": "My account",
+        "texte": "You're signed in as {nom}, with the address {email}. Your tickets, details and preferences are just a paw away."
+      },
+      "derniers": "My latest tickets",
+      "voirPlus": "See all my tickets",
+      "derniersTexte": "Your three latest purchases, most recent first."
     },
     "commandes": {
       "titre": "My tickets",
