@@ -3,13 +3,18 @@ definePageMeta({ middleware: "employe" });
 
 const { utilisateur } = useUtilisateur();
 
+const sousTitre = computed(() => {
+  const u = utilisateur.value;
+  if (!u || u.role === "ADMIN") return "Administration";
+  return `${u.role === "ADJOINT" ? "Adjoint" : "Agent"} · pôle ${u.pole?.toLowerCase()}`;
+});
+
 useSeoMeta({ title: "Mon tableau de bord", robots: "noindex" });
 </script>
 
 <template>
-  <main class="mx-auto max-w-site px-4 py-16 sm:px-6">
-    <CompteBienvenue
-      :sous-titre="`${utilisateur?.role === 'ADJOINT' ? 'Adjoint' : 'Agent'} · pôle ${utilisateur?.pole?.toLowerCase()}`"
-    />
-  </main>
+  <EmployeEspace
+    :titre="`Bonjour ${utilisateur?.prenom ?? ''} !`"
+    :texte="sousTitre"
+  />
 </template>

@@ -1,24 +1,5 @@
 <script setup lang="ts">
-import { House, Settings, Ticket, UserRound } from "lucide-vue-next";
-
-const { t } = useI18n();
-const localePath = useLocalePath();
-const route = useRoute();
-
-const LIENS = [
-  { to: "/compte", cle: "header.compte", icone: House },
-  { to: "/compte/billetterie", cle: "compte.nav.billets", icone: Ticket },
-  { to: "/compte/informations", cle: "compte.nav.infos", icone: UserRound },
-  { to: "/compte/parametres", cle: "compte.nav.parametres", icone: Settings },
-];
-const liens = computed(() =>
-  LIENS.map((lien) => ({
-    to: localePath(lien.to),
-    libelle: t(lien.cle),
-    icone: lien.icone,
-    actif: route.fullPath === localePath(lien.to),
-  })),
-);
+const liens = useMenuEspace();
 </script>
 
 <template>

@@ -1,11 +1,14 @@
 <script setup lang="ts">
 definePageMeta({ middleware: "admin" });
 
+const { utilisateur } = useUtilisateur();
+
 useSeoMeta({ title: "Administration", robots: "noindex" });
 </script>
 
 <template>
-  <main class="mx-auto max-w-site px-4 py-16 sm:px-6">
-    <CompteBienvenue sous-titre="Administration" />
-  </main>
+  <EmployeEspace
+    :titre="`Bonjour ${utilisateur?.prenom ?? ''} !`"
+    texte="Administration"
+  />
 </template>
