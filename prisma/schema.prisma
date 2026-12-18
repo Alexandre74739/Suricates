@@ -35,12 +35,6 @@ enum Canal {
   GUICHET
 }
 
-enum StatutCommande {
-  EN_ATTENTE
-  PAYEE
-  EXPIREE
-}
-
 enum EtatEnclos {
   OUVERT
   FERME
@@ -73,14 +67,14 @@ enum EtatPoste {
 }
 
 model Utilisateur {
-  id        Int      @id @default(autoincrement())
-  authId    String   @unique
-  email     String   @unique
-  nom       String
-  prenom    String
-  role      Role     @default(CLIENT)
-  pole      Pole?
-  actif     Boolean  @default(true)
+  id     Int     @id @default(autoincrement())
+  authId String  @unique
+  email  String  @unique
+  nom    String
+  prenom String
+  role   Role    @default(CLIENT)
+  pole   Pole?
+  actif  Boolean @default(true)
 
   langue    Langue   @default(FR)
   creeLe    DateTime @default(now())
@@ -111,21 +105,18 @@ model Parametre {
 }
 
 model Commande {
-  id                 Int            @id @default(autoincrement())
-  numero             String         @unique
+  id                 Int       @id @default(autoincrement())
+  numero             String    @unique
   canal              Canal
-  dateVisite         DateTime       @db.Date
-  nbPlein            Int            @default(0)
-  nbReduit           Int            @default(0)
-  nbGratuit          Int            @default(0)
+  dateVisite         DateTime  @db.Date
+  nbPlein            Int       @default(0)
+  nbReduit           Int       @default(0)
+  nbGratuit          Int       @default(0)
   prixPleinCentimes  Int
   prixReduitCentimes Int
   totalCentimes      Int
-  statut             StatutCommande @default(EN_ATTENTE)
-  stripeSessionId    String?        @unique
-  mailEnvoyeLe       DateTime?
   entreeValideeLe    DateTime?
-  creeLe             DateTime       @default(now())
+  creeLe             DateTime  @default(now())
 
   utilisateurId      Int?
   utilisateur        Utilisateur? @relation("CommandeClient", fields: [utilisateurId], references: [id], onDelete: SetNull)
@@ -134,7 +125,7 @@ model Commande {
   entreeValideeParId Int?
   entreeValideePar   Utilisateur? @relation("CommandeEntree", fields: [entreeValideeParId], references: [id], onDelete: SetNull)
 
-  @@index([dateVisite, statut])
+  @@index([dateVisite])
   @@index([utilisateurId])
 }
 

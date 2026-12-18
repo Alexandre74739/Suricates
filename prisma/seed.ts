@@ -119,7 +119,6 @@ async function main() {
   for (const commande of COMMANDES_DEMO) {
     const donnees = {
       canal: "EN_LIGNE" as const,
-      statut: "PAYEE" as const,
       utilisateurId: equipe.get("client"),
       dateVisite: new Date(`${commande.dateVisite}T00:00:00Z`),
       creeLe: new Date(commande.creeLe),

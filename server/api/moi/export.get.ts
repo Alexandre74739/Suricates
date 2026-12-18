@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     select: CHAMPS_PREFERENCES,
   });
   const commandes = await prisma.commande.findMany({
-    where: { utilisateurId: utilisateur.id, statut: "PAYEE" },
+    where: { utilisateurId: utilisateur.id },
     orderBy: { creeLe: "desc" },
     select: {
       numero: true,
