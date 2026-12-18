@@ -72,6 +72,42 @@ const COMMANDES_DEMO = [
   { numero: "SUR-2026-00412", creeLe: "2026-12-10T20:31:00Z", dateVisite: "2027-04-10", nbPlein: 1, nbReduit: 1, nbGratuit: 0 },
 ];
 
+type Soigneur = "agent" | "adjoint" | null;
+
+const TACHES_DEMO: {
+  type: "SOIN" | "NOURRISSAGE" | "NETTOYAGE";
+  enclos: string;
+  jour: number;
+  heureUtc: string;
+  soigneur: Soigneur;
+  statut?: "A_FAIRE" | "EN_COURS" | "TERMINEE";
+  compteRendu?: string;
+}[] = [
+  { type: "NOURRISSAGE", enclos: "suricates", jour: -2, heureUtc: "08:00", soigneur: "agent", statut: "TERMINEE", compteRendu: "Tout le groupe a mangé, rien à signaler." },
+  { type: "SOIN", enclos: "girafes", jour: -2, heureUtc: "13:00", soigneur: "adjoint", statut: "TERMINEE", compteRendu: "Boiterie légère de la patte arrière gauche. Pansement posé, à revoir dans deux jours." },
+  { type: "NOURRISSAGE", enclos: "suricates", jour: -1, heureUtc: "08:00", soigneur: "agent", statut: "TERMINEE", compteRendu: "Bon appétit, les deux petits commencent à manger des insectes." },
+  { type: "NETTOYAGE", enclos: "lions", jour: -1, heureUtc: "09:00", soigneur: "agent", statut: "TERMINEE" },
+  { type: "NETTOYAGE", enclos: "hippopotames", jour: -1, heureUtc: "14:00", soigneur: "agent" },
+  { type: "SOIN", enclos: "fennecs", jour: -1, heureUtc: "15:30", soigneur: null },
+  { type: "NOURRISSAGE", enclos: "suricates", jour: 0, heureUtc: "08:00", soigneur: "agent", statut: "TERMINEE", compteRendu: "RAS, tout le monde était au rendez-vous." },
+  { type: "NETTOYAGE", enclos: "elephants", jour: 0, heureUtc: "08:30", soigneur: "agent", statut: "EN_COURS" },
+  { type: "SOIN", enclos: "girafes", jour: 0, heureUtc: "09:30", soigneur: "adjoint" },
+  { type: "NOURRISSAGE", enclos: "lemuriens", jour: 0, heureUtc: "10:00", soigneur: "agent" },
+  { type: "NOURRISSAGE", enclos: "lions", jour: 0, heureUtc: "12:00", soigneur: "agent" },
+  { type: "SOIN", enclos: "rhinoceros", jour: 0, heureUtc: "13:00", soigneur: null },
+  { type: "NETTOYAGE", enclos: "loutres", jour: 0, heureUtc: "14:00", soigneur: "adjoint" },
+  { type: "NOURRISSAGE", enclos: "pandas-roux", jour: 0, heureUtc: "15:00", soigneur: "agent" },
+  { type: "NOURRISSAGE", enclos: "suricates", jour: 1, heureUtc: "08:00", soigneur: "agent" },
+  { type: "SOIN", enclos: "girafes", jour: 1, heureUtc: "09:00", soigneur: "adjoint" },
+  { type: "NETTOYAGE", enclos: "rhinoceros", jour: 1, heureUtc: "09:30", soigneur: "agent" },
+  { type: "SOIN", enclos: "tigres", jour: 1, heureUtc: "13:30", soigneur: null },
+  { type: "NOURRISSAGE", enclos: "suricates", jour: 2, heureUtc: "08:00", soigneur: "agent" },
+  { type: "SOIN", enclos: "lemuriens", jour: 2, heureUtc: "10:00", soigneur: "adjoint" },
+  { type: "NETTOYAGE", enclos: "manchots", jour: 3, heureUtc: "09:00", soigneur: "agent" },
+];
+
+const ETATS_DEMO: Record<string, "FERME" | "TRAVAUX"> = { rhinoceros: "TRAVAUX", fennecs: "FERME" };
+
 function dureeMinutes(slug: string, type: "FIXE" | "PONCTUELLE", heure?: string) {
   if (type === "PONCTUELLE") return 45;
   if (!heure) return null;
@@ -190,6 +226,32 @@ async function main() {
       update: donnees,
       create: { slug: animation.slug, creeParId, ...donnees },
     });
+  }
+
+  const tachesSoins = await prisma.tache.count({ where: { type: { in: ["SOIN", "NOURRISSAGE", "NETTOYAGE"] } } });
+  if (tachesSoins === 0) {
+    const aujourdhui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
+    const jour = (decalage: number, heureUtc: string) => {
+      const d = new Date(`${aujourdhui}T${heureUtc}:00Z`);
+      d.setUTCDate(d.getUTCDate() + decalage);
+      return d;
+    };
+    const agent = equipe.get("agent-soins");
+    const adjoint = equipe.get("adjoint-soins");
+    await prisma.tache.createMany({
+      data: TACHES_DEMO.map((t) => ({
+        type: t.type,
+        enclosId: enclosParEspece.get(t.enclos),
+        assigneeId: t.soigneur === "adjoint" ? adjoint : t.soigneur === "agent" ? agent : null,
+        creeParId: adjoint,
+        datePrevue: jour(t.jour, t.heureUtc),
+        statut: t.statut ?? "A_FAIRE",
+        compteRendu: t.compteRendu ?? null,
+      })),
+    });
+    for (const [slug, etat] of Object.entries(ETATS_DEMO)) {
+      await prisma.enclos.update({ where: { slug }, data: { etat } });
+    }
   }
 
   console.log(
