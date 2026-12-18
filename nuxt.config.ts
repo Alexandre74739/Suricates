@@ -141,6 +141,10 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true
   },
+  routeRules: {
+    '/billetterie/confirmation': { headers: { 'cache-control': 'private, no-store' } },
+    '/en/tickets/confirmation': { headers: { 'cache-control': 'private, no-store' } }
+  },
   image: {
     screens: { xs: 320, '3xl': 1920 },
     // Photos modifiables par le personnel, stockées dans Vercel Blob.
