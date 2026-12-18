@@ -1265,5 +1265,137 @@
       "titre": "My account",
       "texte": "Find your tickets, your details and your settings in one place."
     }
+  },
+  "billetterie": {
+    "seo": {
+      "titre": "Tickets: book your visit online",
+      "description": "Buy dated tickets for Le Domaine des Suricates, a zoo and wildlife park in the Chartreuse mountains: adult {plein}, reduced {reduit}, free for under-3s. Shows included, book up to 12 months ahead."
+    },
+    "titre": "Your tickets for a day with the meerkats",
+    "intro": "A family day out in the heart of the Chartreuse mountains, watching the meerkats, the feeding sessions and the keepers at work. Pick your date and tell us how many of you are coming: one ticket covers the whole troop, and under-3s go free.",
+    "date": {
+      "titre": "Your visit day",
+      "texte": "Your ticket is only valid on this date. You can book up to 12 months ahead."
+    },
+    "calendrier": {
+      "precedent": "Previous month",
+      "suivant": "Next month",
+      "ferme": "{date}, park closed",
+      "legende": "Closed days",
+      "choisi": "Selected day"
+    },
+    "quantites": {
+      "titre": "How many of you?",
+      "moins": "Remove one {nom} ticket",
+      "plus": "Add one {nom} ticket",
+      "justificatif": "Little ones get in free but count towards the daily capacity. Proof may be requested at the entrance for the reduced price."
+    },
+    "recap": {
+      "titre": "Your ticket",
+      "date": "Visit date",
+      "aucuneDate": "Pick one in the calendar",
+      "dernieresPlaces": "Only one place left that day! | Only {n} places left that day!",
+      "complet": "Sold out that day, please pick another date.",
+      "total": "Total incl. VAT",
+      "continuer": "Go to payment",
+      "connexion": "Log in to pay",
+      "sansAdulte": "Add at least one adult or reduced ticket: little ones must be accompanied.",
+      "tropDePersonnes": "There aren't enough places left for everyone that day.",
+      "remboursement": "Dated ticket, non-exchangeable and non-refundable."
+    },
+    "paiement": {
+      "modifier": "Change my selection",
+      "titre": "Payment",
+      "simule": "Simulated payment",
+      "explication": "This website is a student project: no real payment is made and no bank details are requested. Click “Pay” to get your ticket.",
+      "cgvAvant": "I accept the ",
+      "cgvLien": "terms and conditions of sale",
+      "cgvApres": " and understand that my ticket is non-exchangeable and non-refundable.",
+      "payer": "Pay {total}",
+      "envoi": "Processing payment…",
+      "bandeau": {
+        "titre": "Almost there!",
+        "intro": "Check your booking, then confirm the payment: your ticket appears right after, ready to print."
+      }
+    },
+    "erreurs": {
+      "reseau": "No internet connection: please try again in a moment.",
+      "session": "Your session has expired: please log in again to continue.",
+      "personnel": "Staff accounts can't be used to buy tickets online.",
+      "complet": "There aren't enough places left on this date. | Only one place left on this date. | Only {n} places left on this date.",
+      "date": "This date can no longer be booked, please pick another one.",
+      "reessayer": "The payment didn't go through, please try again.",
+      "generique": "Oops, something went wrong. Please try again in a moment."
+    },
+    "confirmation": {
+      "titre": "Thank you, you're booked!",
+      "texte": "Your ticket is ready. Print it or save it as a PDF: you'll also find it in your account.",
+      "imprimer": "Print or save as PDF",
+      "compte": "Go to my account",
+      "introuvable": "Order not found."
+    },
+    "billet": {
+      "titre": "Admission ticket",
+      "date": "Visit date",
+      "horaires": "Open from {ouverture} to {fermeture}, last entry at {derniere}",
+      "numero": "Order no.",
+      "tarif": "Price",
+      "quantite": "Qty",
+      "prixUnitaire": "Unit price",
+      "montant": "Amount",
+      "total": "Total incl. VAT",
+      "payeLe": "Paid online on {date}",
+      "entree": "Show the QR code at the ticket check desk (or give your order number): you'll get your wristbands and you're off!",
+      "validite": "Ticket valid only on the date shown, for the number of people shown. Proof may be requested for the reduced price.",
+      "retractation": "Dated leisure ticket: no right of withdrawal (article L221-28 of the French Consumer Code), no exchange or refund.",
+      "cgv": "Terms and conditions of sale: domaine-des-suricates.fr/legal/cgv",
+      "societe": "SAS Le Domaine des Suricates, Chartreuse (fictitious company, student project). SIRET 000 000 000 00000 and VAT FR00 000000000, fictitious numbers.",
+      "titulaire": "Booked by",
+      "personnes": "Visitors",
+      "lUnite": "each",
+      "sousTitre": "Wildlife park in the Chartreuse mountains",
+      "decouper": "Print this ticket or show it on your phone",
+      "recapitulatif": "Payment summary",
+      "adresse": "1 route du Désert, 38380 Saint-Pierre-de-Chartreuse, France. Free parking at the park entrance.",
+      "pratique": {
+        "horaires": "Opening hours",
+        "entree": "At the entrance",
+        "acces": "Getting here"
+      },
+      "qrCode": "Ticket QR code, order {numero}",
+      "scanner": "Scan at the entrance",
+      "entreesTitre": "Entries",
+      "jour": "Day"
+    },
+    "faq": {
+      "titre": "Your ticket questions",
+      "texte": "Prices, little ones, buying on the day… Everything to know before booking your visit.",
+      "alt": "A meerkat standing on guard, watching its surroundings",
+      "questions": {
+        "reduit": {
+          "question": "Who can get the reduced price?",
+          "reponse": "The reduced price is for children aged 3 to 12 and people with disabilities. Proof may be requested at the park entrance."
+        },
+        "toutPetits": {
+          "question": "Do children under 3 pay?",
+          "reponse": "No, entry is free for under-3s. Please still add them to your booking: they count towards the number of visitors welcomed each day."
+        },
+        "surPlace": {
+          "question": "Can I buy my ticket at the park?",
+          "reponse": "Yes, the park ticket desk sells tickets for the same day, subject to availability. Booking online guarantees your entry, especially at weekends and during school holidays."
+        },
+        "billet": {
+          "question": "How do I show my ticket at the entrance?",
+          "reponse": "After payment, your ticket is shown on screen: print it or save it as a PDF. At the entrance, give your order number at the ticket check desk and you'll be handed your wristbands."
+        },
+        "remboursement": {
+          "question": "Can I exchange or get a refund for my ticket?",
+          "reponse": "No. Your ticket is dated and only valid on the chosen day: like any fixed-date leisure ticket, it can't be exchanged or refunded."
+        }
+      }
+    },
+    "hero": {
+      "alt": "A family with a pushchair strolling along a shady path in the park"
+    }
   }
 }

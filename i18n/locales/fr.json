@@ -1265,5 +1265,137 @@
       "titre": "Mon compte",
       "texte": "Retrouvez vos billets, vos informations et vos paramètres au même endroit."
     }
+  },
+  "billetterie": {
+    "seo": {
+      "titre": "Billetterie : réservez vos billets en ligne",
+      "description": "Achetez vos billets datés pour Le Domaine des Suricates, zoo et parc animalier en Chartreuse : plein tarif {plein}, tarif réduit {reduit}, gratuit pour les moins de 3 ans. Animations comprises, réservation jusqu'à 12 mois à l'avance."
+    },
+    "titre": "Vos billets pour une journée chez les suricates",
+    "intro": "Une journée en famille au cœur de la Chartreuse, à suivre les suricates, les nourrissages et les soigneurs au travail. Choisissez votre date, dites-nous combien vous serez : un seul billet suffit pour toute la tribu, et les moins de 3 ans entrent gratuitement.",
+    "date": {
+      "titre": "Votre jour de visite",
+      "texte": "Le billet n'est valable qu'à cette date. Réservation possible jusqu'à 12 mois à l'avance."
+    },
+    "calendrier": {
+      "precedent": "Mois précédent",
+      "suivant": "Mois suivant",
+      "ferme": "{date}, parc fermé",
+      "legende": "Jours de fermeture",
+      "choisi": "Jour choisi"
+    },
+    "quantites": {
+      "titre": "Combien serez-vous ?",
+      "moins": "Retirer un billet {nom}",
+      "plus": "Ajouter un billet {nom}",
+      "justificatif": "Les tout-petits entrent gratuitement mais comptent dans la jauge du jour. Un justificatif peut être demandé à l'entrée pour le tarif réduit."
+    },
+    "recap": {
+      "titre": "Votre billet",
+      "date": "Date de visite",
+      "aucuneDate": "À choisir dans le calendrier",
+      "dernieresPlaces": "Plus qu'une place ce jour-là ! | Plus que {n} places ce jour-là !",
+      "complet": "Complet ce jour-là, choisissez une autre date.",
+      "total": "Total TTC",
+      "continuer": "Passer au paiement",
+      "connexion": "Me connecter pour payer",
+      "sansAdulte": "Ajoutez au moins un billet plein tarif ou réduit : les tout-petits viennent accompagnés.",
+      "tropDePersonnes": "Il ne reste pas assez de places pour tout le monde ce jour-là.",
+      "remboursement": "Billet daté, ni échangeable ni remboursable."
+    },
+    "paiement": {
+      "modifier": "Modifier ma sélection",
+      "titre": "Paiement",
+      "simule": "Paiement simulé",
+      "explication": "Ce site est un projet étudiant : aucun paiement réel n'est effectué et aucune coordonnée bancaire ne vous est demandée. Cliquez sur « Payer » pour recevoir votre billet.",
+      "cgvAvant": "J'accepte les ",
+      "cgvLien": "conditions générales de vente",
+      "cgvApres": " et je note que mon billet n'est ni échangeable ni remboursable.",
+      "payer": "Payer {total}",
+      "envoi": "Paiement en cours…",
+      "bandeau": {
+        "titre": "Plus qu'une étape !",
+        "intro": "Vérifiez votre réservation puis validez le paiement : votre billet s'affiche juste après, prêt à imprimer."
+      }
+    },
+    "erreurs": {
+      "reseau": "Pas de connexion internet : réessayez dans un instant.",
+      "session": "Votre session a expiré : reconnectez-vous pour continuer.",
+      "personnel": "Les comptes du personnel ne permettent pas d'acheter des billets en ligne.",
+      "complet": "Il ne reste plus assez de places à cette date. | Il ne reste plus qu'une place à cette date. | Il ne reste plus que {n} places à cette date.",
+      "date": "Cette date n'est plus réservable, choisissez-en une autre.",
+      "reessayer": "Le paiement n'a pas abouti, merci de réessayer.",
+      "generique": "Oups, un souci est survenu. Réessayez dans un instant."
+    },
+    "confirmation": {
+      "titre": "Merci, c'est réservé !",
+      "texte": "Votre billet est prêt. Imprimez-le ou enregistrez-le en PDF : vous le retrouverez aussi dans votre compte.",
+      "imprimer": "Imprimer ou enregistrer en PDF",
+      "compte": "Aller à mon compte",
+      "introuvable": "Commande introuvable."
+    },
+    "billet": {
+      "titre": "Billet d'entrée",
+      "date": "Date de visite",
+      "horaires": "Ouvert de {ouverture} à {fermeture}, dernière entrée à {derniere}",
+      "numero": "N° de commande",
+      "tarif": "Tarif",
+      "quantite": "Qté",
+      "prixUnitaire": "Prix unitaire",
+      "montant": "Montant",
+      "total": "Total TTC",
+      "payeLe": "Payé en ligne le {date}",
+      "entree": "Présentez le QR code à la caisse contrôle (ou donnez votre numéro de commande) : on vous remet vos bracelets, et c'est parti !",
+      "validite": "Billet valable uniquement à la date indiquée, pour le nombre de personnes indiqué. Un justificatif peut être demandé pour le tarif réduit.",
+      "retractation": "Billet de loisir daté : aucun droit de rétractation (article L221-28 du Code de la consommation), ni échange ni remboursement.",
+      "cgv": "Conditions générales de vente : domaine-des-suricates.fr/legal/cgv",
+      "societe": "SAS Le Domaine des Suricates, Chartreuse (société fictive, projet étudiant). SIRET 000 000 000 00000 et TVA intracommunautaire FR00 000000000, numéros fictifs.",
+      "titulaire": "Réservé par",
+      "personnes": "Visiteurs",
+      "lUnite": "l'unité",
+      "sousTitre": "Parc animalier en Chartreuse",
+      "decouper": "Imprimez ce billet ou présentez-le sur votre téléphone",
+      "recapitulatif": "Récapitulatif de paiement",
+      "adresse": "1 route du Désert, 38380 Saint-Pierre-de-Chartreuse. Parking gratuit à l'entrée du parc.",
+      "pratique": {
+        "horaires": "Horaires du jour",
+        "entree": "À l'entrée",
+        "acces": "Accès"
+      },
+      "qrCode": "QR code du billet, commande {numero}",
+      "scanner": "À scanner à l'entrée",
+      "entreesTitre": "Entrées",
+      "jour": "Jour"
+    },
+    "faq": {
+      "titre": "Vos questions sur les billets",
+      "texte": "Tarifs, tout-petits, achat sur place… L'essentiel à savoir avant de réserver votre visite au parc.",
+      "alt": "Un suricate dressé en sentinelle, qui surveille les alentours",
+      "questions": {
+        "reduit": {
+          "question": "Qui peut bénéficier du tarif réduit ?",
+          "reponse": "Le tarif réduit s'adresse aux enfants de 3 à 12 ans et aux personnes en situation de handicap. Un justificatif peut être demandé à l'entrée du parc."
+        },
+        "toutPetits": {
+          "question": "Les enfants de moins de 3 ans paient-ils ?",
+          "reponse": "Non, l'entrée est gratuite pour les moins de 3 ans. Indiquez-les tout de même lors de la réservation : ils comptent dans le nombre de visiteurs accueillis chaque jour."
+        },
+        "surPlace": {
+          "question": "Peut-on acheter son billet sur place ?",
+          "reponse": "Oui, la caisse du parc vend des billets pour le jour même, dans la limite des places disponibles. Réserver en ligne vous garantit l'entrée, surtout les week-ends et pendant les vacances."
+        },
+        "billet": {
+          "question": "Comment présenter mon billet à l'entrée ?",
+          "reponse": "Après le paiement, votre billet s'affiche à l'écran : imprimez-le ou enregistrez-le en PDF. À l'entrée, donnez votre numéro de commande à la caisse contrôle, on vous remet vos bracelets."
+        },
+        "remboursement": {
+          "question": "Puis-je échanger ou me faire rembourser mon billet ?",
+          "reponse": "Non. Le billet est daté et valable uniquement le jour choisi : comme tout billet de loisir à date fixe, il n'est ni échangeable ni remboursable."
+        }
+      }
+    },
+    "hero": {
+      "alt": "Une famille avec une poussette se promène dans une allée ombragée du parc"
+    }
   }
 }
