@@ -1264,6 +1264,18 @@
     "accueil": {
       "titre": "Mon compte",
       "texte": "Retrouvez vos billets, vos informations et vos paramètres au même endroit."
+    },
+    "commandes": {
+      "titre": "Mes billets",
+      "texte": "Vos visites à venir et l'historique de vos commandes. Ouvrez un billet pour l'imprimer ou le présenter à l'entrée.",
+      "aVenir": "Visites à venir",
+      "passees": "Visites passées",
+      "vide": "Aucune visite prévue pour le moment. Les suricates vous attendent !",
+      "voir": "Voir le billet",
+      "retour": "Retour à mes billets",
+      "personnes": "{n} visiteur | {n} visiteur | {n} visiteurs",
+      "entreeValidee": "Entrée validée",
+      "passee": "Visite passée"
     }
   },
   "billetterie": {
@@ -1331,7 +1343,7 @@
       "titre": "Merci, c'est réservé !",
       "texte": "Votre billet est prêt. Imprimez-le ou enregistrez-le en PDF : vous le retrouverez aussi dans votre compte.",
       "imprimer": "Imprimer ou enregistrer en PDF",
-      "compte": "Aller à mon compte",
+      "compte": "Voir tous mes billets",
       "introuvable": "Commande introuvable."
     },
     "billet": {

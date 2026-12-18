@@ -51,7 +51,7 @@ const imprimer = () => window.print();
           <Printer aria-hidden="true" />
           {{ $t("billetterie.confirmation.imprimer") }}
         </UiButton>
-        <UiButton taille="xl" couleur="acacia" :to="localePath('/compte')">
+        <UiButton taille="xl" couleur="acacia" :to="localePath('/compte/billetterie')">
           <House aria-hidden="true" />
           {{ $t("billetterie.confirmation.compte") }}
         </UiButton>

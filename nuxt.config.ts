@@ -90,7 +90,7 @@ export default defineNuxtConfig({
       'legal-confidentialite': { en: '/privacy' },
       'legal-cookies': { en: '/cookies' },
       'compte': { en: '/account' },
-      'compte-billets': { en: '/account/tickets' },
+      'compte-billetterie': { en: '/account/tickets' },
       'compte-informations': { en: '/account/details' },
       'compte-parametres': { en: '/account/settings' }
     }

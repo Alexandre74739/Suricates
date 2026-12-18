@@ -12,8 +12,6 @@ const personnes = computed(
 const jour = computed(
   () => formatDateHeure(`${props.commande.dateVisite}T12:00:00Z`).dateCourte,
 );
-const ENCOCHE =
-  "absolute -left-4 z-10 size-8 rounded-full bg-sable max-sm:hidden print:block print:bg-white";
 const ETIQUETTE =
   "text-[0.65rem] font-semibold tracking-widest text-white/70 uppercase";
 </script>
@@ -26,8 +24,6 @@ const ETIQUETTE =
       class="motif-feuilles absolute inset-0 -z-10 bg-galerie/20"
       aria-hidden="true"
     />
-    <span :class="ENCOCHE" class="-top-4" aria-hidden="true" />
-    <span :class="ENCOCHE" class="-bottom-4" aria-hidden="true" />
 
     <p :class="ETIQUETTE" class="flex items-center gap-1.5">
       <ScanLine class="size-3.5" aria-hidden="true" />

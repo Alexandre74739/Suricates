@@ -117,6 +117,14 @@
   mask-repeat: no-repeat;
 }
 
+/* Encoches du billet, découpées de part et d'autre de la perforation de la souche (w-60 = 15rem). */
+@utility encoches-billet {
+  mask-image:
+    radial-gradient(circle 1rem at calc(100% - 15rem) 0, #0000 98%, #000),
+    radial-gradient(circle 1rem at calc(100% - 15rem) 100%, #0000 98%, #000);
+  mask-composite: intersect;
+}
+
 @utility motif-feuilles {
   mask-image: url("../images/formes/fond-feuilles.svg");
   mask-size: 72rem;
@@ -148,8 +156,13 @@
   body:has(.zone-impression) {
     background: white;
   }
-  body:has(.zone-impression) #__nuxt > :not(main) {
+  body:has(.zone-impression) #__nuxt > :not(main),
+  body:has(.zone-impression) main nav {
     display: none;
+  }
+  body:has(.zone-impression) main {
+    max-width: none;
+    padding: 0;
   }
   .zone-impression {
     print-color-adjust: exact;

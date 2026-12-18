@@ -1264,6 +1264,18 @@
     "accueil": {
       "titre": "My account",
       "texte": "Find your tickets, your details and your settings in one place."
+    },
+    "commandes": {
+      "titre": "My tickets",
+      "texte": "Your upcoming visits and order history. Open a ticket to print it or show it at the entrance.",
+      "aVenir": "Upcoming visits",
+      "passees": "Past visits",
+      "vide": "No visit planned yet. The meerkats are waiting for you!",
+      "voir": "View ticket",
+      "retour": "Back to my tickets",
+      "personnes": "{n} visitor | {n} visitor | {n} visitors",
+      "entreeValidee": "Entry validated",
+      "passee": "Past visit"
     }
   },
   "billetterie": {
@@ -1331,7 +1343,7 @@
       "titre": "Thank you, you're booked!",
       "texte": "Your ticket is ready. Print it or save it as a PDF: you'll also find it in your account.",
       "imprimer": "Print or save as PDF",
-      "compte": "Go to my account",
+      "compte": "See all my tickets",
       "introuvable": "Order not found."
     },
     "billet": {
