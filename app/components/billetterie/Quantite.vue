@@ -5,9 +5,10 @@ import { Minus, Plus } from "lucide-vue-next";
 defineProps<{
   nom: string;
   condition: string;
-  prix: string;
+  prix?: string;
   icone: Component;
   max: number;
+  libelles?: { moins: string; plus: string };
 }>();
 const nombre = defineModel<number>({ required: true });
 const id = useId();
@@ -24,14 +25,16 @@ const id = useId();
       <p :id="id" class="font-semibold">{{ nom }}</p>
       <p class="text-sm text-pretty text-galerie/65">{{ condition }}</p>
     </div>
-    <p class="font-semibold tabular-nums sm:w-20 sm:text-right">{{ prix }}</p>
+    <p v-if="prix" class="font-semibold tabular-nums sm:w-20 sm:text-right">
+      {{ prix }}
+    </p>
     <div
       class="ml-auto flex items-center gap-1 rounded-full bg-sable p-1"
       role="group"
       :aria-labelledby="id"
     >
       <UiIconButton
-        :label="$t('billetterie.quantites.moins', { nom })"
+        :label="libelles?.moins ?? $t('billetterie.quantites.moins', { nom })"
         :disabled="nombre <= 0"
         @click="nombre--"
       >
@@ -43,7 +46,7 @@ const id = useId();
         >{{ nombre }}</span
       >
       <UiIconButton
-        :label="$t('billetterie.quantites.plus', { nom })"
+        :label="libelles?.plus ?? $t('billetterie.quantites.plus', { nom })"
         :disabled="nombre >= max"
         @click="nombre++"
       >
