@@ -1,4 +1,4 @@
-import { aujourdhuiAParis, estFerme } from "#shared/parc";
+import { ajouterJours, aujourdhuiAParis, estFerme } from "#shared/parc";
 
 const JOURS_A_VENIR = 14;
 const SOMME = { nbPlein: true, nbReduit: true, nbGratuit: true } as const;
@@ -10,12 +10,6 @@ type Somme = {
 };
 const personnes = (s?: Somme) =>
   (s?.nbPlein ?? 0) + (s?.nbReduit ?? 0) + (s?.nbGratuit ?? 0);
-
-function ajouterJours(date: string, jours: number) {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + jours);
-  return d.toISOString().slice(0, 10);
-}
 
 export async function consulterFrequentation() {
   const aujourdhui = aujourdhuiAParis();

@@ -60,3 +60,34 @@ export function derniereEntree(fermeture: string) {
   const [heures = 0, minutes = 0] = fermeture.split(":").map(Number);
   return `${String(heures - 1).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 }
+
+export function ajouterJours(date: string, jours: number) {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + jours);
+  return d.toISOString().slice(0, 10);
+}
+
+export function instantAParis(date: string, heure = "00:00") {
+  const naif = new Date(`${date}T${heure}:00Z`);
+  const parties = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Paris",
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+      .formatToParts(naif)
+      .map((p) => [p.type, p.value]),
+  );
+  const affiche = Date.UTC(
+    Number(parties.year),
+    Number(parties.month) - 1,
+    Number(parties.day),
+    Number(parties.hour),
+    Number(parties.minute),
+  );
+  return new Date(naif.getTime() - (affiche - naif.getTime()));
+}
