@@ -59,8 +59,18 @@ export function useFormatage() {
     return { date, dateCourte, heure: formatHeure(heure) };
   };
 
+  // "2026-07-14" → « mardi 14 juillet 2026 ».
+  const formatDateLongue = (date: string) =>
+    new Intl.DateTimeFormat(langue.value, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}T00:00:00Z`));
+
   const formatListe = (elements: string[]) =>
     new Intl.ListFormat(langue.value, { type: "conjunction" }).format(elements);
 
-  return { formatPrix, formatHeure, formatJour, formatDateHeure, formatListe };
+  return { formatPrix, formatHeure, formatJour, formatDateHeure, formatDateLongue, formatListe };
 }
